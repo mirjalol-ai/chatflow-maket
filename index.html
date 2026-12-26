@@ -3,344 +3,447 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ChatFlow — Jahon Platformalari Asosidagi 4 ta UX/UI Tizim</title>
+  <title>ChatFlow — BILLZ 2.0 va Sodda Platformalar UX/UI Namoyishi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * { box-sizing: border-box; }
+    html { font-size: 93%; }
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     .tnum { font-variant-numeric: tabular-nums; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
     .no-sb::-webkit-scrollbar { display: none; }
     .no-sb { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-[100dvh] flex flex-col bg-[#0A0B0D] text-slate-100">
+<body class="min-h-[100dvh] flex flex-col bg-[#111318] text-slate-100">
 
-  <!-- TOP SWITCHER BAR (Mirjalol 4 ta jahon andozasini solishtirishi uchun) -->
-  <div class="sticky top-0 z-50 border-b border-white/10 bg-[#0C0D10]/95 backdrop-blur-md px-3 sm:px-5 py-2">
-    <div class="max-w-[1520px] mx-auto flex flex-wrap items-center justify-between gap-2">
+  <!-- TOP DESIGN & BEGINNER MODE BAR -->
+  <div class="sticky top-0 z-50 border-b border-white/10 bg-[#14171F]/95 backdrop-blur-md px-3 sm:px-6 py-2.5">
+    <div class="max-w-[1480px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-1.5 overflow-x-auto no-sb max-w-full">
-        <span class="hidden xl:inline text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1.5">Platforma andozasi:</span>
-        <button onclick="setSystem(1)" id="sys-1" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap"></button>
-        <button onclick="setSystem(2)" id="sys-2" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap"></button>
-        <button onclick="setSystem(3)" id="sys-3" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap"></button>
-        <button onclick="setSystem(4)" id="sys-4" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap"></button>
+        <button onclick="setVariant(1)" id="vb-1" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap"></button>
+        <button onclick="setVariant(2)" id="vb-2" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap"></button>
+        <button onclick="setVariant(3)" id="vb-3" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap"></button>
+        <button onclick="setVariant(4)" id="vb-4" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap"></button>
       </div>
+
       <div class="flex items-center gap-2 ml-auto">
-        <button onclick="toggleModal()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 transition">
-          Jadvalda solishtirish
+        <!-- Beginner vs Active toggle -->
+        <button onclick="toggleBeginner()" id="begBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-emerald-400/30 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 transition">
+          🌱 Yangi kirgan odam ko'zi bilan
         </button>
-        <button onclick="toggleDark()" id="darkToggle" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-white/15 bg-white/10 hover:bg-white/15 text-white transition"></button>
+        <button onclick="toggleDark()" id="darkBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-white/15 bg-white/10 hover:bg-white/15 text-white transition">
+          ☀️ Yorug'
+        </button>
       </div>
     </div>
-    <div id="sysDesc" class="max-w-[1520px] mx-auto mt-1.5 pt-1.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300"></div>
+    <div id="topExplain" class="max-w-[1480px] mx-auto mt-2 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300"></div>
   </div>
 
-  <!-- FULL INTERACTIVE WORKSPACE -->
-  <div id="viewport" class="flex-1 flex flex-col min-h-0"></div>
-
-  <!-- COMPARISON MODAL -->
-  <div id="modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-4 sm:p-8 overflow-y-auto" onclick="toggleModal()">
-    <div class="max-w-5xl mx-auto rounded-2xl bg-[#12141A] border border-white/15 p-6 text-slate-100 space-y-4" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="text-lg font-bold tracking-tight">4 ta jahon platformasi UX/UI tizimini solishtirish</h2>
-          <p class="text-xs text-slate-400 mt-0.5">To'rtala variantda ham o'ylab topilgan shablon emas, balki dunyoda sinalgan haqiqiy tizimlarning dizayn qoidalari <strong>Tepadan-pastga oqim + Yonma-yon Jonli Pult</strong> sxemasiga tushirildi.</p>
-        </div>
-        <button onclick="toggleModal()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-sm">✕</button>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-xs">
-          <thead>
-            <tr class="border-b border-white/10 text-slate-400">
-              <th class="py-2.5 pr-3">Mezon</th>
-              <th class="py-2.5 px-3 text-blue-400">1. Attio (attio.com)</th>
-              <th class="py-2.5 px-3 text-indigo-400">2. Linear (linear.app)</th>
-              <th class="py-2.5 px-3 text-emerald-400">3. Shopify (Polaris)</th>
-              <th class="py-2.5 pl-3 text-violet-400">4. Stripe + Intercom Fin</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-white/10 leading-relaxed">
-            <tr>
-              <td class="py-3 pr-3 font-semibold text-slate-300">Qaysi sohadan olingan?</td>
-              <td class="py-3 px-3">Yangi avlod CRM va Workflow avtomatikasi</td>
-              <td class="py-3 px-3">Mahsulot va jarayon boshqaruvi (Silikon vodiysi №1 UI)</td>
-              <td class="py-3 px-3">E-commerce va do'kon egalari savdo boshqaruvi</td>
-              <td class="py-3 pl-3">Fintech to'lov pulti + AI mijozlarni qo'llab-quvvatlash</td>
-            </tr>
-            <tr>
-              <td class="py-3 pr-3 font-semibold text-slate-300">Tepadan-pastga oqim qayerda?</td>
-              <td class="py-3 px-3">O'rta-chapdagi nuqtali kanvasda vertikal bog'langan qadam-kartalar</td>
-              <td class="py-3 px-3">Chap ustunda holat halqalari bilan 01 ↓ 05 vertikal zanjir</td>
-              <td class="py-3 px-3">Chapda savdo bosqichlari + o'rtada hajmli Bevel oq qutilar</td>
-              <td class="py-3 pl-3">Chap-markazda foiz shkalali vertikal konversiya zinasi</td>
-            </tr>
-            <tr>
-              <td class="py-3 pr-3 font-semibold text-slate-300">Haqiqiy rang va sirt qoidasi</td>
-              <td class="py-3 px-3">`#FAFAFB` qog'oz + `1px #E6E7EA` chiziq + pastel chiplar + `#266DF0`</td>
-              <td class="py-3 px-3">Tashqi ramka ichida suzuvchi panel (`#0F1011`/`#191A1B` va `#5E6AD2`)</td>
-              <td class="py-3 px-3">`#1A1A1A` qora yuqori bar + `#F1F1F1` stol + qabariq Bevel kartalar</td>
-              <td class="py-3 pl-3">`#F6F9FC` salqin fon + `#0A2540` to'q siyoh matn + `#533AFD` indigo</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+  <!-- LIVE APP VIEWPORT -->
+  <div id="app" class="flex-1 flex flex-col min-h-0"></div>
 
   <script>
     const S = {
-      sys: 1,
+      v: 1,            // 1: BILLZ 2.0, 2: Stan Store, 3: Square, 4: Tally
       dark: false,
-      step: 3,
-      rightTab: 'preview', // 'preview' | 'trace'
+      step: 1,         // 1..5
+      beginner: false, // false = ishlab turgan do'kon, true = Instagramni bugun ochgan odam (0 dan)
+      innerTab: 'main',
       taught: false,
-      chatInput: '',
-      customMsgs: []
+      products: [
+        { name: "4 talik kuzatuv kamerasi to'plami", price: "2 950 000 so'm", note: "Toshkent ichida o'rnatib berish bepul, 1 yil kafolat" },
+        { name: "8 talik ofis va do'kon to'plami", price: "5 400 000 so'm", note: "Ovozli kameralar, 1TB xotira va telefondan ko'rish" }
+      ],
+      wordOn: true,
+      followOn: true,
+      customChat: []
     };
 
-    const FLOW_STEPS = [
-      {
-        id: 1,
-        code: "01",
-        title: "Kirish: Reels va Izohlar",
-        short: "Reels va Izohlar",
-        sub: "Instagram post va Reels ostidagi izohlar oqimi",
-        count: 148,
-        pct: "100%",
-        bar: 100,
-        dropNote: "97% Direct'ga o'tdi · 1.8s",
-        badgeTxt: "32 ta faol qoida",
-        badgeTone: "blue",
-        items: [
-          { k: "Reels #14 — Kuzatuv kameralari to'plami", v: "86 ta izoh → 86 ta Direct", st: "Faol" },
-          { k: "Kalit so'zlar: 'narx', 'qancha', '+', 'kamera'", v: "2 soniyada javob + Direct tugma", st: "Faol" },
-          { k: "Qoidasiz postlar nazorati", v: "0 ta qolib ketgan izoh", st: "Toza" }
-        ],
-        sim: [
-          { role: "meta", text: "Mijoz Reels ostiga izoh yozdi: «+ narxi qancha?»" },
-          { role: "ai", text: "Izohga javob berildi va Direct'ga havolali tugma yuborildi (1.8 soniya)." }
-        ],
-        trace: "Trigger: Instagram Comment Webhook · Qoida #4 ('narx' | '+') · Anti-spam aylanma matn tanlandi."
-      },
-      {
-        id: 2,
-        code: "02",
-        title: "Direct va Obuna tekshiruvi",
-        short: "Direct va Obuna",
-        sub: "Havolali tugma yuborish va obuna bo'lganini tekshirish",
-        count: 144,
-        pct: "97.3%",
-        bar: 97,
-        dropNote: "67% muloqotni davom ettirdi",
-        badgeTxt: "Meta API rasmiy",
-        badgeTone: "emerald",
-        items: [
-          { k: "1-xabar: Salomlashuv + «Narxlarni ko'rish» tugmasi", v: "144 kishiga yetkazildi (97.3%)", st: "Faol" },
-          { k: "Obuna tekshiruvi (Follow Gate)", v: "Obunasiz bossa — muloyim eslatma chiqadi", st: "Yoqiq" },
-          { k: "Obuna bo'lgach ochiladigan xabar", v: "To'liq katalog va maxsus chegirma havolasi", st: "Yoqiq" }
-        ],
-        sim: [
-          { role: "user", text: "«Obuna bo'ldim ✅» tugmasini bosdi" },
-          { role: "ai", text: "Obunangiz tasdiqlandi! Mana asosiy kamera to'plamlarimiz va o'rnatish shartlari. Qaysi obyekt uchun kerak?" }
-        ],
-        trace: "Meta Graph Follower Check: TRUE · Tugma bosilishi qayd etildi · Keyingi bosqich: AI Sotuvchi."
-      },
-      {
-        id: 3,
-        code: "03",
-        title: "AI Sotuvchi va Narx himoyasi",
-        short: "AI Sotuvchi",
-        sub: "Katalog, 88 ta savol-javob va xato yozuvlarni tushunish",
-        count: 96,
-        pct: "66.7%",
-        bar: 67,
-        dropNote: "To'qima narx: 0 · Sifat: 90/90",
-        badgeTxt: "Price Guard 100%",
-        badgeTone: "indigo",
-        items: [
-          { k: "4 talik HD Kuzatuv to'plami (o'rnatish ichida)", v: "2 950 000 so'm · Tasdiqlangan", st: "Katalog" },
-          { k: "8 talik Pro Ofis va Do'kon to'plami", v: "5 400 000 so'm · Tasdiqlangan", st: "Katalog" },
-          { k: "Xato yozuvlarni tanish ('kamra narhi', 'ustanovka qanca')", v: "20/20 sinovdan xatosiz o'tgan", st: "90/90 Test" }
-        ],
-        sim: [
-          { role: "user", text: "Assalomu alaykum, uyga 4ta kamra narhi va ustanovka qanca tushadi?" },
-          { role: "ai", text: "Vaalaykum assalom! Uy uchun 4 talik HD kuzatuv to'plamimiz 2 950 000 so'm. Toshkent ichida o'rnatib berish bepul va 1 yil kafolat beriladi. Telefon raqamingizni qoldirsangiz, usta bilan vaqtini kelishib beramiz." }
-        ],
-        trace: "Manba: Katalog #1 (2 950 000 UZS) + Bilim #12 (O'rnatish) · Til: O'zbek (lotin, imlo tuzatildi) · To'qima narx: YO'Q."
-      },
-      {
-        id: 4,
-        code: "04",
-        title: "Lidlar, Eslatma va CRM",
-        short: "Lidlar va CRM",
-        sub: "Telefon raqam olindi va amoCRM'ga uzatildi",
-        count: 34,
-        pct: "35.4%",
-        bar: 35,
-        dropNote: "34 ta aniq raqam olindi",
-        badgeTxt: "amoCRM ulangan",
-        badgeTone: "amber",
-        items: [
-          { k: "Dilshod R. · +998 90 *** ** 41", v: "4 talik to'plam · Chilonzor · amoCRM'ga tushdi", st: "Yangi lid" },
-          { k: "Madina K. · +998 97 *** ** 18", v: "Do'kon uchun 8 talik · Qo'ng'iroq kutmoqda", st: "Yangi lid" },
-          { k: "Aqlli eslatma qoidasi", v: "Mijoz 'rahmat' desa bezovta qilmaydi, jim qolsa 1 marta so'raydi", st: "Faol" }
-        ],
-        sim: [
-          { role: "user", text: "Yaxshi, mening nomerim 90 123 45 67, ertaga tushdan keyin bo'shman" },
-          { role: "ai", text: "Qabul qildim! Raqamingizni mutaxassisimizga yubordim — ertaga tushdan oldin qo'ng'iroq qilib manzilni aniqlashtirib olamiz." }
-        ],
-        trace: "Raqam aniqlandi (+99890*******) · CRM bitim yaratildi · Takroriy eslatma navbatdan olindi."
-      },
-      {
-        id: 5,
-        code: "05",
-        title: "Operator va Jonli Muloqotlar",
-        short: "Operator Chatlar",
-        sub: "Bazada yo'q savollar va Telegram orqali jonli javob",
-        count: 2,
-        pct: "2.1%",
-        bar: 14,
-        dropNote: "Operator yozsa AI jim turadi",
-        badgeTxt: "2 ta javob kutmoqda",
-        badgeTone: "rose",
-        items: [
-          { k: "Jasur M. — «24 ta kamera omborxonaga shartnoma bilan qilasizlarmi?»", v: "Katta obyekt — operatorga uzatildi (12 daq oldin)", st: "Kutmoqda" },
-          { k: "Azizbek — «Muddatli to'lovga 12 oyga berasizlarmi?»", v: S.taught ? "AI xotirasiga qo'shildi ✓" : "Bazada javob yo'q — + O'rgatish mumkin", st: "O'rgatish" },
-          { k: "Telegram Operator Boti", v: "Telegram'dan javob yozilsa Direct'ga boradi, AI aralashmaydi", st: "Ulangan" }
-        ],
-        sim: [
-          { role: "user", text: "Katta omborxonaga 24 ta kamera kerak, pul o'tkazish (perechisleniye) bormi?" },
-          { role: "ai", text: "Yirik obyekt va shartnoma bo'yicha savolingizni bosh mutaxassisimizga uzatdim — hozir shu yerda javob yozishadi." }
-        ],
-        trace: "AI Abstain qoidasi ishladi (bazada 'perechisleniye' tasdiqlanmagan) · To'qish o'rniga Telegram operatorga xabar yuborildi."
-      }
-    ];
-
-    const SYSTEMS = {
+    const VARIANTS = {
       1: {
-        btn: "1. Attio tizimi (CRM & Workflow)",
-        accent: "#266DF0",
-        summary: "<strong>Andoza: Attio (attio.com)</strong> — 95% toza qog'ozdek fon (<code>#FAFAFB</code>), nuqtali kanvas ustida <strong>tepadan-pastga bog'langan oqim kartalari</strong> va o'ng tomonda yonma-yon <strong>Inspector + Jonli Telefon</strong>."
+        title: "1. BILLZ 2.0 dizayni (Tavsiya ★)",
+        color: "#2563EB",
+        desc: "<strong>Asl BILLZ 2.0 (billz.uz / NSPOS) dizayn tizimi:</strong> Mayin <code>#F6F8FB</code> fon, chiziqsiz yumshoq oq kartalar (<code>20px</code> radius + mayin soya), yirik <strong>Manrope</strong> yozuvi, kulrang truba ichidagi suzuvchi oq tablar va ko'kish tussiz haqiqiy <em>«Billz kulrang»</em> tungi rejimi."
       },
       2: {
-        btn: "2. Linear tizimi (3 ustunli Pult)",
-        accent: "#5E6AD2",
-        summary: "<strong>Andoza: Linear (linear.app)</strong> — Ramka ichida suzuvchi panel, chapda holat halqalari bilan <strong>01 ↓ 05 vertikal oqim</strong>, o'rtada o'ta toza jadval qatorlari, o'ngda doimiy <strong>Jonli Sinov oynasi</strong>."
+        title: "2. Stan Store dizayni (Instagram blogerlar №1)",
+        color: "#5B4CFF",
+        desc: "<strong>Stan Store (stan.store) tizimi:</strong> Aynan Instagram'ni endi boshlagan odamlar uchun yaratilgan — chap menyu ham yo'q, o'rtada 1 dan 5 gacha katta raqamlangan kartochkalar tepadan-pastga tushadi, o'ngda esa doimiy iPhone ekrani turadi."
       },
       3: {
-        btn: "3. Shopify Admin (Polaris Savdo)",
-        accent: "#047B5D",
-        summary: "<strong>Andoza: Shopify Polaris</strong> — Tadbirkorlar eng oson tushunadigan dizayn: to'q ko'mir yuqori bar (<code>#1A1A1A</code>), yumshoq kulrang ish stoli (<code>#F1F1F1</code>) va hajmli oq <strong>Bevel qutilar</strong>."
+        title: "3. Square Savdo dizayni (Ochiladigan qadamlar)",
+        color: "#006AFF",
+        desc: "<strong>Square Dashboard (squareup.com) tizimi:</strong> BILLZ o'zi ilhom olgan Amerika kassa tizimi — o'rtadagi 5 ta qadam ustiga bossangiz, boshqa sahifaga sakramasdan shu joyning o'zida garmoshkadek (Accordion) yumshoq ochiladi."
       },
       4: {
-        btn: "4. Stripe + Intercom Fin",
-        accent: "#533AFD",
-        summary: "<strong>Andoza: Stripe Workbench + Fin AI</strong> — Chuqur ko'k-siyoh yozuvlar (<code>#0A2540</code>), tepadan-pastga <strong>konversiya foiz shkalasi</strong> va o'ngda Fin AI'ning <strong>«Manba va Narx tekshiruvi»</strong>."
+        title: "4. Tally Daftari dizayni (Eng yengil oq varaq)",
+        color: "#0070D7",
+        desc: "<strong>Tally.so tizimi:</strong> Barcha quti va chiziqlar olib tashlangan — yangi o'rganayotgan odam xuddi oddiy daftar varag'ida 5 ta savolni to'ldirgandek qiynalmasdan sozlaydi."
       }
     };
 
-    function setSystem(n) {
-      S.sys = n;
-      S.dark = (n === 2);
-      render();
-    }
-    function setStep(id) {
-      S.step = id;
-      S.customMsgs = [];
-      render();
-    }
-    function toggleDark() { S.dark = !S.dark; render(); }
-    function toggleModal() { document.getElementById('modal').classList.toggle('hidden'); }
-    function teachNow() { S.taught = true; render(); }
-
-    function sendTest(e) {
-      e.preventDefault();
-      const inp = document.getElementById('testMsgInput');
-      if (!inp || !inp.value.trim()) return;
-      const q = inp.value.trim();
-      S.customMsgs.push({ role: 'user', text: q });
-      const l = q.toLowerCase();
-      let a = "Bu savol bazada tasdiqlanmagan — AI o'zidan to'qimaydi va suhbatni Telegram orqali operatorga uzatdi.";
-      if (l.includes('narx') || l.includes('narh') || l.includes('qanch') || l.includes('qanc') || l.includes('kam')) {
-        a = "4 talik HD kuzatuv to'plamimiz — 2 950 000 so'm, 8 talik to'plam — 5 400 000 so'm. O'rnatib berish bepul!";
-      } else if (l.includes('kafolat') || l.includes('garant')) {
-        a = "Barcha kameralar va o'rnatish ishiga rasmiy 12 oy kafolat beramiz.";
+    function getSteps() {
+      if (S.beginner) {
+        return [
+          {
+            id: 1,
+            num: "1",
+            name: "Instagramni ulash",
+            sub: "Sahifangizni bir tugma bilan ulang",
+            badge: "1 daqiqa",
+            done: false,
+            warn: false,
+            headline: "1-qadam: Instagram sahifangizni ulang",
+            helper: "Hech qanday kod yoki murakkab sozlama kerak emas. Tugmani bosib Instagram'dan «Ruxsat berish» desangiz bo'ldi.",
+            cta: "Instagram sahifani ulash",
+            uMsg: "Assalomu alaykum, ishlayapsizlarmi?",
+            aMsg: "Instagram ulangach, AI mijozlarga shu yerda o'zi muloyim javob qaytarishni boshlaydi."
+          },
+          {
+            id: 2,
+            num: "2",
+            name: "Izohga avto-javob",
+            sub: "Reels tagiga yozganlarga javob",
+            badge: "Tayyor shablon",
+            done: false,
+            warn: false,
+            headline: "2-qadam: Video tagiga «narx» yozishsa nima qilsin?",
+            helper: "Tayyor shablon yoqib qo'yilgan: kimdir Reels tagiga «narx» yoki «+» deb yozsa, 2 soniyada Direct'iga javob ketadi.",
+            cta: "Shablonni yoqish",
+            uMsg: "Reels ostiga izoh: «narx?»",
+            aMsg: "Assalomu alaykum! Narxlarimiz va to'liq ma'lumotni Direct'ingizga yubordim 👇"
+          },
+          {
+            id: 3,
+            num: "3",
+            name: "Tovarlar va narxlar",
+            sub: "Nimani qanchaga sotasiz?",
+            badge: "0 ta tovar",
+            done: false,
+            warn: false,
+            headline: "3-qadam: Sotadigan tovaringiz va narxini yozing",
+            helper: "Xuddi Billz'ga tovar kiritgandek nomini va narxini yozib qo'ying — AI mijozga faqat siz yozgan aniq narxni aytadi, o'zidan hech narsa to'qimaydi.",
+            cta: "+ Birinchi tovarni qo'shish",
+            uMsg: "Narxi qancha turadi?",
+            aMsg: "Tovar kiritganingizdan so'ng, mijoz xato yozsa ham («narhi qanca») AI aniq narxni aytadi."
+          },
+          {
+            id: 4,
+            num: "4",
+            name: "Raqam qoldirganlar",
+            sub: "Sotib olmoqchi bo'lgan mijozlar",
+            badge: "Bo'sh",
+            done: false,
+            warn: false,
+            headline: "4-qadam: Raqam qoldirgan tayyor xaridorlar shu yerga tushadi",
+            helper: "AI mijoz bilan gaplashib telefon raqamini oladi va sizga tayyor ro'yxat qilib yig'ib boradi.",
+            cta: "Namuna mijozni ko'rish",
+            uMsg: "Mening raqamim 90 123 45 67",
+            aMsg: "Rahmat! Raqamingizni yozib oldim, tez orada sizga qo'ng'iroq qilamiz."
+          },
+          {
+            id: 5,
+            num: "5",
+            name: "Yozishmalar",
+            sub: "Mijozlar bilan jonli chat",
+            badge: "0 ta",
+            done: false,
+            warn: false,
+            headline: "5-qadam: Barcha Instagram va Telegram yozishmalari",
+            helper: "Agar mijoz bazada yo'q qiyin savol bersa, AI to'qimasdan sizni chaqiradi. Siz javob yozsangiz, AI jim turadi.",
+            cta: "Telegram botni ulash",
+            uMsg: "Boshqa shaharga ham dostavka bormi?",
+            aMsg: "Bu savolni do'kon egasiga yubordim — hozir sizga aniq javob yozishadi."
+          }
+        ];
       }
-      S.customMsgs.push({ role: 'ai', text: a });
+
+      return [
+        {
+          id: 1,
+          num: "1",
+          name: "Instagram ulash",
+          sub: "@smarttech_uz ulangan",
+          badge: "Ishlayapti",
+          done: true,
+          warn: false,
+          headline: "Instagram va Telegram ulangan",
+          helper: "Sahifangiz rasmiy ulanish orqali uzluksiz ishlayapti. Mijozlardan kelgan har bir izoh va xabar avtomatik qabul qilinadi.",
+          cta: "Ulanishni tekshirish",
+          uMsg: "Assalomu alaykum, bugun ishlayapsizlarmi?",
+          aMsg: "Vaalaykum assalom! Ha, har kuni 09:00 dan 20:00 gacha ishlaymiz. Sizga qanday yordam bera olaman?"
+        },
+        {
+          id: 2,
+          num: "2",
+          name: "Izohga avto-javob",
+          sub: "144 kishiga Direct ketdi",
+          badge: "Yoqiq",
+          done: true,
+          warn: false,
+          headline: "Video ostidagi izohlarga avto-javob",
+          helper: "Mijoz Reels yoki post tagiga «narx», «qancha» yoki «+» deb yozishi bilan 2 soniyada Direct'iga tugmali xabar boradi.",
+          cta: "+ Yangi so'z yoki video qo'shish",
+          uMsg: "Video tagiga izoh yozdi: «+ narxi qancha?»",
+          aMsg: "Assalomu alaykum! Kamera to'plamlarimiz narxi va bepul o'rnatish shartlarini shu yerga yubordim 👇"
+        },
+        {
+          id: 3,
+          num: "3",
+          name: "Tovarlar va narxlar",
+          sub: "2 ta tovar · 88 ta javob",
+          badge: "AI o'rgangan",
+          done: true,
+          warn: false,
+          headline: "AI mijozga aytadigan tovarlar va narxlar",
+          helper: "Mijoz imlo xato bilan yozsa ham («kamra narhi qanca»), AI adashmay faqat shu ro'yxatdagi narxni aytadi.",
+          cta: "+ Yangi tovar qo'shish",
+          uMsg: "Uyga 4ta kamra narhi qanca bo'ladi?",
+          aMsg: "Uy uchun 4 talik HD kuzatuv to'plamimiz — 2 950 000 so'm. Toshkent ichida o'rnatib berish bepul va 1 yil kafolat bor. Raqamingizni qoldirasizmi?"
+        },
+        {
+          id: 4,
+          num: "4",
+          name: "Raqam qoldirganlar",
+          sub: "34 ta tayyor xaridor",
+          badge: "34 ta",
+          done: true,
+          warn: false,
+          headline: "Telefon raqam qoldirgan mijozlar",
+          helper: "AI gaplashib telefon raqamini olgan barcha xaridorlar shu ro'yxatga va CRM'ga avtomatik tushadi.",
+          cta: "Excel qilib yuklab olish",
+          uMsg: "Ha yaxshi, nomerim 90 123 45 67",
+          aMsg: "Katta rahmat! Raqamingizni yozib oldim, mutaxassisimiz 15 daqiqa ichida sizga qo'ng'iroq qiladi."
+        },
+        {
+          id: 5,
+          num: "5",
+          name: "Yozishmalar",
+          sub: S.taught ? "Hammasi javob berilgan" : "2 ta savol sizni kutyapti",
+          badge: S.taught ? "Toza ✓" : "2 yangi",
+          done: S.taught,
+          warn: !S.taught,
+          headline: S.taught ? "Barcha mijozlarga javob berilgan!" : "Sizning javobingiz kerak bo'lgan 2 ta suhbat",
+          helper: "AI o'zi bilmagan savolga yolg'on to'qimaydi — sizga olib qo'yadi. Bir marta o'rgatsangiz, keyingi safar o'zi aytadi.",
+          cta: "Barcha chatlarni ochish",
+          uMsg: "Muddatli to'lovga (bo'lib to'lashga) ham berasizlarmi?",
+          aMsg: S.taught
+            ? "Ha, 6 va 12 oyga boshlang'ich to'lovsiz muddatli to'lov bor! Pasport kifoya."
+            : "Bu savolni do'kon mutaxassisiga uzatdim — hozir sizga aniq javob yozishadi."
+        }
+      ];
+    }
+
+    function setVariant(v) { S.v = v; render(); }
+    function setStep(id) { S.step = id; S.customChat = []; render(); }
+    function toggleDark() { S.dark = !S.dark; render(); }
+    function toggleBeginner() {
+      S.beginner = !S.beginner;
+      S.step = S.beginner ? 1 : 3;
+      S.customChat = [];
+      render();
+    }
+    function teachAI() { S.taught = true; render(); }
+    function addDemoProduct() {
+      S.products.push({ name: "Wi-Fi Uy Kamerasi (360° aylanadigan)", price: "690 000 so'm", note: "Telefonga ulab berish va 64GB xotira ichida" });
       render();
     }
 
-    function ringSvg(pct, color) {
-      const r = 7;
-      const c = 2 * Math.PI * r;
-      const d = (pct / 100) * c;
-      return `<svg class="w-4 h-4 -rotate-90 shrink-0" viewBox="0 0 20 20">
-        <circle cx="10" cy="10" r="${r}" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="2.2"/>
-        <circle cx="10" cy="10" r="${r}" fill="none" stroke="${color}" stroke-width="2.2" stroke-dasharray="${d} ${c}" stroke-linecap="round"/>
-      </svg>`;
+    function sendPhoneMsg(e) {
+      e.preventDefault();
+      const inp = document.getElementById('phoneInp');
+      if (!inp || !inp.value.trim()) return;
+      const t = inp.value.trim();
+      S.customChat.push({ from: 'u', text: t });
+      const l = t.toLowerCase();
+      let r = "Savolingizni mutaxassisimizga yubordim, hozir javob yozishadi. Raqamingizni qoldirasizmi?";
+      if (l.includes('narx') || l.includes('narh') || l.includes('qanch') || l.includes('qanc') || l.includes('kam')) {
+        r = "4 talik to'plamimiz — 2 950 000 so'm, 8 talik to'plam — 5 400 000 so'm. O'rnatish bepul!";
+      } else if (l.includes('salom') || l.includes('assalom')) {
+        r = "Vaalaykum assalom! Xush kelibsiz, uy yoki do'kon uchun kamera qidiryapsizmi?";
+      }
+      S.customChat.push({ from: 'a', text: r });
+      render();
     }
 
-    function renderPhonePane(cur, cfg) {
-      const msgs = [...cur.sim, ...S.customMsgs];
-      return `
-        <div class="flex flex-col h-full justify-between space-y-3">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div>
-                <div class="text-xs font-semibold" style="color:${cfg.txt}">Jonli Sinov va Tekshiruv</div>
-                <div class="text-[11px]" style="color:${cfg.sub}">${cur.short} bosqichidagi haqiqiy ko'rinish</div>
+    function renderCenterBody(cur, pal) {
+      if (S.beginner) {
+        return `
+          <div class="rounded-2xl p-5 space-y-4" style="background:${pal.track}">
+            <div class="flex items-start gap-3.5">
+              <span class="w-10 h-10 rounded-2xl flex items-center justify-center text-white font-extrabold text-base shrink-0" style="background:${pal.brand}">${cur.num}</span>
+              <div class="space-y-1">
+                <div class="text-base font-extrabold" style="color:${pal.ink}">${cur.headline}</div>
+                <p class="text-sm leading-relaxed" style="color:${pal.mut}">${cur.helper}</p>
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-medium" style="background:rgba(16,185,129,0.12);color:#10B981">Xavfsiz sinov</span>
             </div>
+            <button onclick="toggleBeginner()" class="px-5 py-3 rounded-xl text-sm font-bold text-white shadow-sm transition hover:opacity-95" style="background:${pal.brand}">
+              ${cur.cta} →
+            </button>
+          </div>
+        `;
+      }
 
-            <!-- Phone Simulator Shell -->
-            <div class="rounded-2xl border p-3.5 space-y-3" style="background:${cfg.phoneBg};border-color:${cfg.brd};box-shadow:${cfg.shadow}">
-              <div class="pb-2.5 border-b flex items-center justify-between" style="border-color:${cfg.brd}">
-                <div class="flex items-center gap-2">
-                  <span class="w-6 h-6 rounded-full flex items-center justify-center text-white text-[11px] font-bold" style="background:${cfg.acc}">CF</span>
-                  <div>
-                    <div class="text-xs font-semibold leading-none" style="color:${cfg.txt}">SmartTech Direct</div>
-                    <div class="text-[10px] mt-0.5 text-emerald-500 font-medium">● AI Sotuvchi ishlayapti</div>
-                  </div>
+      if (cur.id === 1) {
+        return `
+          <div class="space-y-3">
+            <div class="p-4 rounded-2xl flex items-center justify-between gap-3" style="background:${pal.track}">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl flex items-center justify-center font-extrabold text-white text-sm" style="background:#E1306C">IG</span>
+                <div>
+                  <div class="font-extrabold text-sm">Instagram: @smarttech_uz</div>
+                  <div class="text-xs font-semibold" style="color:${pal.ok}">● Ulangan · Izoh va Direct avto-javob ishlayapti</div>
                 </div>
-                <span class="mono text-[10px] px-1.5 py-0.5 rounded border" style="border-color:${cfg.brd};color:${cfg.sub}">1.8s</span>
               </div>
-
-              <div class="space-y-2 min-h-[175px] max-h-[230px] overflow-y-auto text-xs leading-relaxed">
-                ${msgs.map(m => {
-                  if (m.role === 'meta') {
-                    return `<div class="text-[11px] text-center py-1 px-2 rounded-md border" style="background:${cfg.subtle};border-color:${cfg.brd};color:${cfg.sub}">${m.text}</div>`;
-                  }
-                  if (m.role === 'user') {
-                    return `<div class="px-3 py-2 rounded-2xl rounded-bl-sm max-w-[85%] border" style="background:${cfg.subtle};border-color:${cfg.brd};color:${cfg.txt}">${m.text}</div>`;
-                  }
-                  return `<div class="px-3 py-2 rounded-2xl rounded-br-sm text-white ml-auto max-w-[88%]" style="background:${cfg.acc}">${m.text}</div>`;
-                }).join('')}
+              <span class="px-3 py-1.5 rounded-xl text-xs font-bold" style="background:${pal.okSoft};color:${pal.ok}">Faol ✓</span>
+            </div>
+            <div class="p-4 rounded-2xl flex items-center justify-between gap-3" style="background:${pal.track}">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl flex items-center justify-center font-extrabold text-white text-sm" style="background:#0EA5E9">TG</span>
+                <div>
+                  <div class="font-extrabold text-sm">Telegram Operator Boti</div>
+                  <div class="text-xs font-medium" style="color:${pal.mut}">AI bilmagan savollar Telegram'ingizga boradi</div>
+                </div>
               </div>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-bold" style="background:${pal.okSoft};color:${pal.ok}">Ulangan ✓</span>
+            </div>
+          </div>
+        `;
+      }
 
-              <form onsubmit="sendTest(event)" class="pt-2 border-t flex items-center gap-1.5" style="border-color:${cfg.brd}">
-                <input id="testMsgInput" type="text" placeholder="Xato yozib sinang: kamra narhi..." class="flex-1 text-xs px-2.5 py-1.5 rounded-lg border bg-transparent outline-none" style="border-color:${cfg.brd};color:${cfg.txt}" />
-                <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white shrink-0" style="background:${cfg.btnBg};box-shadow:${cfg.btnShadow || 'none'}">Yuborish</button>
-              </form>
+      if (cur.id === 2) {
+        return `
+          <div class="space-y-3">
+            <div class="p-4 rounded-2xl flex items-center justify-between gap-4" style="background:${pal.track}">
+              <div>
+                <div class="font-extrabold text-sm">Video tagiga «narx», «qancha», «+» yozilsa</div>
+                <div class="text-xs mt-1" style="color:${pal.mut}">2 soniyada Direct'ga narxlar va tugma yuboriladi (144 kishiga ishladi)</div>
+              </div>
+              <button onclick="S.wordOn=!S.wordOn;render()" class="w-12 h-7 rounded-full p-1 transition flex items-center shrink-0" style="background:${S.wordOn ? pal.ok : pal.line}">
+                <span class="w-5 h-5 rounded-full bg-white shadow transform transition ${S.wordOn ? 'translate-x-5' : ''}"></span>
+              </button>
+            </div>
+            <div class="p-4 rounded-2xl flex items-center justify-between gap-4" style="background:${pal.track}">
+              <div>
+                <div class="font-extrabold text-sm">Obuna bo'lganini tekshirish</div>
+                <div class="text-xs mt-1" style="color:${pal.mut}">Obuna bo'lmaganga eslatma chiqadi, obuna bo'lgach sovg'a/narx ochiladi</div>
+              </div>
+              <button onclick="S.followOn=!S.followOn;render()" class="w-12 h-7 rounded-full p-1 transition flex items-center shrink-0" style="background:${S.followOn ? pal.ok : pal.line}">
+                <span class="w-5 h-5 rounded-full bg-white shadow transform transition ${S.followOn ? 'translate-x-5' : ''}"></span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (cur.id === 3) {
+        return `
+          <div class="space-y-3">
+            ${S.products.map(p => `
+              <div class="p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3" style="background:${pal.track}">
+                <div class="space-y-0.5">
+                  <div class="font-extrabold text-sm">${p.name}</div>
+                  <div class="text-xs" style="color:${pal.mut}">${p.note}</div>
+                </div>
+                <span class="px-3.5 py-1.5 rounded-xl text-sm font-extrabold tnum" style="background:${pal.soft};color:${pal.brand}">${p.price}</span>
+              </div>
+            `).join('')}
+            <button onclick="addDemoProduct()" class="w-full py-3 rounded-2xl border-2 border-dashed text-xs font-bold transition hover:opacity-80" style="border-color:${pal.line};color:${pal.brand}">
+              + Yangi tovar va narx qo'shish (Billz'dagidek oson)
+            </button>
+          </div>
+        `;
+      }
+
+      if (cur.id === 4) {
+        return `
+          <div class="space-y-2.5">
+            ${[
+              { n: "Dilshod Rahimov", ph: "+998 90 *** ** 41", item: "4 talik kamera to'plami", time: "12 daqiqa oldin" },
+              { n: "Madina Karimova", ph: "+998 97 *** ** 18", item: "Do'kon uchun 8 talik to'plam", time: "1 soat oldin" },
+              { n: "Sardor Aliyev", ph: "+998 93 *** ** 09", item: "Uyga o'rnatish bo'yicha", time: "Bugun 11:40" }
+            ].map(c => `
+              <div class="p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3" style="background:${pal.track}">
+                <div>
+                  <div class="font-extrabold text-sm">${c.n} · <span style="color:${pal.brand}" class="tnum">${c.ph}</span></div>
+                  <div class="text-xs mt-0.5" style="color:${pal.mut}">${c.item} · ${c.time}</div>
+                </div>
+                <span class="px-3 py-1 rounded-xl text-xs font-bold" style="background:${pal.okSoft};color:${pal.ok}">Tayyor mijoz</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-3">
+          <div class="p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background:${pal.track}">
+            <div>
+              <div class="text-xs font-bold" style="color:${S.taught ? pal.ok : pal.warn}">${S.taught ? "✓ AI o'rganib oldi" : "● AI sizdan so'rayapti (14 daqiqa oldin)"}</div>
+              <div class="font-extrabold text-sm mt-0.5">«Muddatli to'lovga (bo'lib to'lashga) ham berasizlarmi?»</div>
+              <div class="text-xs mt-0.5" style="color:${pal.mut}">Mijoz: Azizbek · Instagram Direct</div>
+            </div>
+            ${S.taught
+              ? `<span class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0" style="background:${pal.okSoft};color:${pal.ok}">Javob bazaga saqlandi ✓</span>`
+              : `<button onclick="teachAI()" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white shrink-0" style="background:${pal.brand}">+ Javob yozib AI'ga o'rgatish</button>`
+            }
+          </div>
+          <div class="p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background:${pal.track}">
+            <div>
+              <div class="text-xs font-bold" style="color:${pal.warn}">● Katta buyurtma (25 daqiqa oldin)</div>
+              <div class="font-extrabold text-sm mt-0.5">«Omborxonaga 24 ta kamera kerak, shartnoma bormi?»</div>
+              <div class="text-xs mt-0.5" style="color:${pal.mut}">Mijoz: Jasur · Telegram botga ham yuborildi</div>
+            </div>
+            <span class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0" style="background:${pal.soft};color:${pal.brand}">Chatni ochish →</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPhoneCard(cur, pal) {
+      const msgs = [
+        { from: 'u', text: cur.uMsg },
+        { from: 'a', text: cur.aMsg },
+        ...S.customChat
+      ];
+      return `
+        <div class="rounded-[22px] p-5 flex flex-col justify-between space-y-4" style="background:${pal.panel};box-shadow:${pal.shadow};border:${pal.borderCss}">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-extrabold text-base" style="color:${pal.ink}">Mijoz telefonida</div>
+              <div class="text-xs font-medium" style="color:${pal.mut}">Xuddi Instagram Direct'dagi ko'rinishi</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl text-xs font-bold" style="background:${pal.okSoft};color:${pal.ok}">Jonli</span>
+          </div>
+
+          <!-- Clean Friendly Phone Screen -->
+          <div class="rounded-2xl p-4 space-y-3" style="background:${pal.surface};border:1px solid ${pal.line}">
+            <div class="pb-2.5 border-b flex items-center gap-2.5" style="border-color:${pal.line}">
+              <span class="w-8 h-8 rounded-full flex items-center justify-center text-white font-extrabold text-xs" style="background:${pal.brand}">ST</span>
+              <div>
+                <div class="text-xs font-extrabold" style="color:${pal.ink}">smarttech_uz</div>
+                <div class="text-[11px] font-semibold" style="color:${pal.ok}">● AI yordamchi onlayn</div>
+              </div>
             </div>
 
-            <!-- Intercom Fin Style AI Reasoning Trace -->
-            <div class="p-3 rounded-xl border text-xs space-y-1" style="background:${cfg.subtle};border-color:${cfg.brd}">
-              <div class="flex items-center justify-between font-semibold" style="color:${cfg.txt}">
-                <span>AI Qaror izohi (Trace)</span>
-                <span class="text-[11px] text-emerald-500">To'qima narx: 0</span>
-              </div>
-              <p class="text-[11px] leading-relaxed" style="color:${cfg.sub}">${cur.trace}</p>
+            <div class="space-y-2.5 min-h-[180px] max-h-[240px] overflow-y-auto text-xs sm:text-[13px] font-medium leading-relaxed">
+              ${msgs.map(m => m.from === 'u'
+                ? `<div class="px-3.5 py-2.5 rounded-2xl rounded-bl-sm max-w-[85%]" style="background:${pal.panel};color:${pal.ink};box-shadow:0 1px 2px rgba(0,0,0,0.05)">${m.text}</div>`
+                : `<div class="px-3.5 py-2.5 rounded-2xl rounded-br-sm text-white ml-auto max-w-[90%]" style="background:${pal.brand}">${m.text}</div>`
+              ).join('')}
             </div>
+
+            <form onsubmit="sendPhoneMsg(event)" class="pt-2.5 border-t flex items-center gap-2" style="border-color:${pal.line}">
+              <input id="phoneInp" type="text" placeholder="O'zingiz savol yozib ko'ring..." class="flex-1 text-xs font-semibold px-3.5 py-2.5 rounded-xl outline-none" style="background:${pal.panel};color:${pal.ink};border:1px solid ${pal.line}" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl text-xs font-bold text-white shrink-0" style="background:${pal.brand}">Yozish</button>
+            </form>
           </div>
         </div>
       `;
@@ -348,367 +451,305 @@
 
     function render() {
       [1,2,3,4].forEach(i => {
-        const b = document.getElementById('sys-'+i);
-        b.textContent = SYSTEMS[i].btn;
-        if (S.sys === i) {
-          b.style.background = SYSTEMS[i].accent;
+        const b = document.getElementById('vb-'+i);
+        b.textContent = VARIANTS[i].title;
+        if (S.v === i) {
+          b.style.background = VARIANTS[i].color;
           b.style.color = '#FFF';
         } else {
-          b.style.background = 'rgba(255,255,255,0.06)';
+          b.style.background = 'rgba(255,255,255,0.07)';
           b.style.color = '#CBD5E1';
         }
       });
-      document.getElementById('darkToggle').textContent = S.dark ? "🌙 Tungi rejim" : "☀️ Kunduzgi rejim";
-      document.getElementById('sysDesc').innerHTML = `
-        <span>${SYSTEMS[S.sys].summary}</span>
-        <span class="text-slate-400">Chap/o'rtadagi 1 → 5 qadamlarni bosib ko'ring</span>
+
+      document.getElementById('darkBtn').textContent = S.dark ? "🌙 Qorong'i" : "☀️ Yorug'";
+      const beg = document.getElementById('begBtn');
+      beg.textContent = S.beginner ? "✅ Ishlab turgan do'konni ko'rish" : "🌱 Yangi kirgan odam ko'zi bilan (0 dan)";
+
+      document.getElementById('topExplain').innerHTML = `
+        <span>${VARIANTS[S.v].desc}</span>
+        <span class="font-semibold text-emerald-300">${S.beginner ? "Hozir: 1-marta kirgan boshlovchi ekrani" : "Hozir: Ishlab turgan do'kon ekrani"}</span>
       `;
 
-      const cur = FLOW_STEPS.find(x => x.id === S.step);
-      const vp = document.getElementById('viewport');
-      if (S.sys === 1) renderAttio(vp, cur);
-      if (S.sys === 2) renderLinear(vp, cur);
-      if (S.sys === 3) renderShopify(vp, cur);
-      if (S.sys === 4) renderStripe(vp, cur);
+      const steps = getSteps();
+      const cur = steps.find(x => x.id === S.step) || steps[0];
+      const app = document.getElementById('app');
+
+      if (S.v === 1) renderBillzFull(app, steps, cur);
+      if (S.v === 2) renderStanFull(app, steps, cur);
+      if (S.v === 3) renderSquareFull(app, steps, cur);
+      if (S.v === 4) renderTallyFull(app, steps, cur);
     }
 
     /* =====================================================================
-       1. ATTIO DESIGN SYSTEM (attio.com)
+       1. BILLZ 2.0 AUTHENTIC (billz-clone / NSPOS exact CSS architecture)
        ===================================================================== */
-    function renderAttio(vp, cur) {
+    function renderBillzFull(app, steps, cur) {
       const d = S.dark;
-      const canvas = d ? "#0D0E11" : "#FAFAFB";
-      const surf = d ? "#14161A" : "#FFFFFF";
-      const subtle = d ? "#1B1E24" : "#F4F5F7";
-      const brd = d ? "#242830" : "#E6E7EA";
-      const txt = d ? "#EFF3F4" : "#101112";
-      const sub = d ? "#8B919A" : "#6E737B";
-      const dot = d ? "#232730" : "#DFE2E7";
-      const acc = "#266DF0";
-      const shadow = d ? "0 1px 2px rgba(0,0,0,0.4)" : "0 1px 2px rgba(16,17,18,0.04), 0 4px 12px -6px rgba(16,17,18,0.06)";
-
-      const toneChip = (tone, label) => {
-        const map = {
-          blue: d ? "background:rgba(38,109,240,0.16);color:#60A5FA;border:1px solid rgba(38,109,240,0.3)" : "background:#EEF4FF;color:#1D4ED8;border:1px solid #DBE7FF",
-          emerald: d ? "background:rgba(16,185,129,0.16);color:#34D399;border:1px solid rgba(16,185,129,0.3)" : "background:#ECFDF5;color:#047857;border:1px solid #D1FAE5",
-          indigo: d ? "background:rgba(99,102,241,0.16);color:#818CF8;border:1px solid rgba(99,102,241,0.3)" : "background:#EEF2FF;color:#4338CA;border:1px solid #E0E7FF",
-          amber: d ? "background:rgba(245,158,11,0.16);color:#FBBF24;border:1px solid rgba(245,158,11,0.3)" : "background:#FFFBEB;color:#B45309;border:1px solid #FEF3C7",
-          rose: d ? "background:rgba(244,63,94,0.16);color:#FB7185;border:1px solid rgba(244,63,94,0.3)" : "background:#FFF1F2;color:#BE123C;border:1px solid #FFE4E6"
-        };
-        return `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium" style="${map[tone]}">${label}</span>`;
+      const pal = {
+        surface: d ? "#181818" : "#F6F8FB",
+        panel:   d ? "#262626" : "#FFFFFF",
+        track:   d ? "#303030" : "#F1F5F9",
+        line:    d ? "#383838" : "#E2E8F0",
+        ink:     d ? "#EBEBEB" : "#0F172A",
+        mut:     d ? "#9A9A9A" : "#64748B",
+        brand:   d ? "#2F80FF" : "#2563EB",
+        soft:    d ? "#1B2B44" : "#EFF4FF",
+        ok:      d ? "#3DC286" : "#059669",
+        okSoft:  d ? "#1A3328" : "#ECFDF5",
+        warn:    d ? "#F0B446" : "#D97706",
+        warnSoft:d ? "#382D16" : "#FFFBEB",
+        shadow:  d ? "0 1px 2px rgba(0,0,0,0.35), 0 8px 24px rgba(0,0,0,0.4)" : "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06)",
+        borderCss: "none"
       };
 
-      vp.style.background = canvas;
-      vp.style.color = txt;
-      vp.innerHTML = `
-        <div class="flex-1 flex flex-col">
-          <!-- Attio Clean 48px Header -->
-          <header class="h-12 border-b px-4 flex items-center justify-between text-xs" style="background:${surf};border-color:${brd}">
-            <div class="flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-md flex items-center justify-center text-white font-bold text-xs" style="background:${acc}">C</span>
-              <span class="font-semibold">ChatFlow</span>
-              <span style="color:${sub}">/</span>
-              <span class="font-medium">Asosiy savdo oqimi</span>
-              ${toneChip('emerald', '● AI Sotuvchi Faol')}
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px]" style="border-color:${brd};color:${sub};background:${canvas}">
-                Qidirish <kbd class="mono text-[10px]">⌘K</kbd>
-              </span>
-              <span class="px-2.5 py-1 rounded-md border text-[11px] font-medium" style="border-color:${brd};color:${txt}">Kanallar: IG + TG</span>
-            </div>
-          </header>
-
-          <!-- 3-Column Attio Split: Vertical Flow Tree | Selected Stage Records | Right Phone Inspector -->
-          <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
-
-            <!-- COL 1 (4 cols): Attio Top-to-Bottom Workflow Tree on Micro-Dot Canvas -->
-            <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r p-5 overflow-y-auto"
-                 style="border-color:${brd};background-image:radial-gradient(${dot} 1px, transparent 1px);background-size:16px 16px">
-              <div class="max-w-md mx-auto">
-                <div class="flex items-center justify-between mb-3">
-                  <span class="text-[11px] font-semibold uppercase tracking-wider" style="color:${sub}">Tepadan-pastga mijoz oqimi</span>
-                  <span class="text-[11px] tnum" style="color:${sub}">Oxirgi 30 kun</span>
-                </div>
-
-                ${FLOW_STEPS.map((st, idx) => {
-                  const active = st.id === S.step;
-                  return `
-                    <div>
-                      <div onclick="setStep(${st.id})" class="cursor-pointer rounded-xl p-3.5 transition border"
-                           style="background:${surf};border-color:${active ? acc : brd};box-shadow:${active ? `0 0 0 1px ${acc}, ${shadow}` : shadow}">
-                        <div class="flex items-start justify-between gap-2">
-                          <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="mono text-[11px] w-6 h-6 rounded-md flex items-center justify-center font-semibold shrink-0"
-                                  style="background:${active ? acc : subtle};color:${active ? '#FFF' : sub}">${st.code}</span>
-                            <div class="min-w-0">
-                              <div class="text-[13px] font-semibold truncate">${st.title}</div>
-                              <div class="text-[11px] truncate mt-0.5" style="color:${sub}">${st.sub}</div>
-                            </div>
-                          </div>
-                          <div class="text-right shrink-0">
-                            <div class="tnum text-sm font-bold">${st.count}</div>
-                            <div class="tnum text-[10px]" style="color:${sub}">${st.pct}</div>
-                          </div>
-                        </div>
-                        <div class="mt-2.5 pt-2 border-t flex items-center justify-between" style="border-color:${brd}">
-                          ${toneChip(st.badgeTone, st.badgeTxt)}
-                          <span class="text-[11px] font-medium" style="color:${active ? acc : sub}">${active ? 'Ochiq →' : 'Tanlash'}</span>
-                        </div>
-                      </div>
-                      ${idx < FLOW_STEPS.length - 1 ? `
-                        <div class="flex items-center gap-2 pl-6 py-1.5">
-                          <div class="w-px h-5" style="background:${brd}"></div>
-                          <span class="text-[11px] px-2 py-0.5 rounded-full border" style="background:${surf};border-color:${brd};color:${sub}">↓ ${st.dropNote}</span>
-                        </div>
-                      ` : ''}
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-
-            <!-- COL 2 (5 cols): Attio Clean Record Table & Controls for Active Step -->
-            <div class="lg:col-span-5 border-b lg:border-b-0 lg:border-r p-5 overflow-y-auto space-y-4" style="background:${surf};border-color:${brd}">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b" style="border-color:${brd}">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="mono text-xs px-1.5 py-0.5 rounded" style="background:${subtle};color:${sub}">Bosqich ${cur.code}</span>
-                    ${toneChip(cur.badgeTone, cur.badgeTxt)}
+      app.style.background = pal.surface;
+      app.style.color = pal.ink;
+      app.innerHTML = `
+        <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+          <!-- BILLZ Sticky Left Sidebar (17.5rem) with Top-to-Bottom 1..5 Steps -->
+          <aside class="lg:w-[276px] shrink-0 border-b lg:border-b-0 lg:border-r p-5 flex flex-col justify-between" style="background:${pal.panel};border-color:${pal.line}">
+            <div class="space-y-6">
+              <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-extrabold text-lg" style="background:${pal.brand}">C</span>
+                  <div>
+                    <div class="tracking-[.22em] font-extrabold text-base leading-none">CHATFLOW</div>
+                    <div class="text-xs font-semibold mt-1" style="color:${pal.mut}">SmartTech Do'koni</div>
                   </div>
-                  <h1 class="text-lg font-bold tracking-tight mt-1">${cur.title}</h1>
                 </div>
-                <button class="px-3 py-1.5 rounded-lg text-xs font-semibold text-white" style="background:${acc}">+ Yangi qo'shish</button>
               </div>
 
-              <!-- Crisp Attio Property Rows -->
-              <div class="rounded-xl border divide-y overflow-hidden" style="border-color:${brd};background:${surf}">
-                ${cur.items.map(it => `
-                  <div class="p-3.5 flex items-start justify-between gap-3 hover:opacity-95 transition" style="border-color:${brd}">
-                    <div class="space-y-0.5 min-w-0">
-                      <div class="text-[13px] font-medium">${it.k}</div>
-                      <div class="text-xs" style="color:${sub}">${it.v}</div>
-                    </div>
-                    ${it.st === "O'rgatish" && !S.taught
-                      ? `<button onclick="teachNow()" class="shrink-0 px-2.5 py-1 rounded-md text-xs font-semibold text-white" style="background:${acc}">+ O'rgatish</button>`
-                      : `<span class="shrink-0 px-2 py-0.5 rounded-md text-[11px] font-medium border" style="background:${subtle};border-color:${brd};color:${sub}">${S.taught && it.st==="O'rgatish" ? "O'rgatildi ✓" : it.st}</span>`
-                    }
-                  </div>
-                `).join('')}
-              </div>
-
-              <div class="p-3.5 rounded-xl border flex items-center justify-between text-xs" style="background:${canvas};border-color:${brd}">
-                <span style="color:${sub}">Shu bosqich ko'rsatkichi: <strong style="color:${txt}">${cur.count} ta mijoz (${cur.pct})</strong></span>
-                <span style="color:${acc}" class="font-medium">Batafsil jurnal →</span>
-              </div>
-            </div>
-
-            <!-- COL 3 (3 cols): Attio Right Inspector + Live Phone -->
-            <div class="lg:col-span-3 p-4 overflow-y-auto" style="background:${canvas}">
-              ${renderPhonePane(cur, { txt, sub, brd, acc, subtle, phoneBg: surf, shadow, btnBg: acc })}
-            </div>
-
-          </div>
-        </div>
-      `;
-    }
-
-    /* =====================================================================
-       2. LINEAR DESIGN SYSTEM (linear.app)
-       ===================================================================== */
-    function renderLinear(vp, cur) {
-      const d = S.dark;
-      const shell = d ? "#08090A" : "#F0F1F4";
-      const sidebar = d ? "#0F1011" : "#F0F1F4";
-      const panel = d ? "#141517" : "#FFFFFF";
-      const subtle = d ? "#1C1D21" : "#F6F7F9";
-      const hover = d ? "#24262B" : "#E7E9EF";
-      const brd = d ? "#23252A" : "#E2E4EA";
-      const txt = d ? "#F7F8F8" : "#16171A";
-      const sub = d ? "#8A8F98" : "#6A6F7A";
-      const acc = "#5E6AD2";
-
-      vp.style.background = shell;
-      vp.style.color = txt;
-      vp.innerHTML = `
-        <div class="flex-1 flex flex-col lg:flex-row p-2 gap-2 min-h-0">
-          <!-- Linear Left Vertical Flow Spine -->
-          <aside class="lg:w-64 shrink-0 p-2.5 flex flex-col justify-between text-xs" style="background:${sidebar}">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between px-2 py-1">
-                <div class="flex items-center gap-2 font-semibold text-[13px]">
-                  <span class="w-5 h-5 rounded-md flex items-center justify-center text-white text-[11px] font-bold" style="background:${acc}">C</span>
-                  <span>ChatFlow</span>
-                </div>
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-medium text-emerald-400 bg-emerald-500/10">AI Faol</span>
-              </div>
-
+              <!-- Top-to-Bottom Guided 5 Steps -->
               <div>
-                <div class="px-2 mb-1.5 text-[11px] font-medium" style="color:${sub}">Mijoz oqimi (Tepadan pastga)</div>
-                <div class="space-y-0.5">
-                  ${FLOW_STEPS.map((st, idx) => {
-                    const active = st.id === S.step;
+                <div class="px-2 mb-2.5 text-xs font-bold" style="color:${pal.mut}">QADAMMA-QADAM OQIM (1 ↓ 5)</div>
+                <nav class="space-y-1">
+                  ${steps.map((s, i) => {
+                    const active = s.id === cur.id;
                     return `
                       <div>
-                        <button onclick="setStep(${st.id})" class="w-full px-2.5 py-2 rounded-lg flex items-center justify-between text-left transition"
-                                style="background:${active ? hover : 'transparent'};color:${active ? txt : sub}">
-                          <span class="flex items-center gap-2 min-w-0">
-                            ${ringSvg(st.bar, active ? acc : '#10B981')}
-                            <span class="text-[13px] font-medium truncate">${st.code}. ${st.short}</span>
-                          </span>
-                          <span class="mono text-[11px] tnum">${st.count}</span>
+                        <button onclick="setStep(${s.id})" class="w-full px-3.5 py-3 rounded-xl flex items-center justify-between text-left transition"
+                                style="background:${active ? pal.soft : 'transparent'};color:${active ? pal.brand : pal.ink}">
+                          <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0"
+                                  style="background:${active ? pal.brand : (s.done ? pal.okSoft : pal.track)};color:${active ? '#FFF' : (s.done ? pal.ok : pal.mut)}">
+                              ${s.done ? '✓' : s.num}
+                            </span>
+                            <div class="min-w-0">
+                              <div class="text-[14px] font-bold truncate">${s.name}</div>
+                              <div class="text-xs font-medium truncate" style="color:${active ? pal.brand : pal.mut}">${s.sub}</div>
+                            </div>
+                          </div>
+                          ${s.warn ? `<span class="px-2 py-0.5 rounded-lg text-xs font-extrabold shrink-0" style="background:${pal.warnSoft};color:${pal.warn}">2</span>` : ''}
                         </button>
-                        ${idx < 4 ? `<div class="h-2 border-l ml-4" style="border-color:${brd}"></div>` : ''}
+                        ${i < 4 ? `<div class="h-2 border-l-2 ml-7" style="border-color:${pal.line}"></div>` : ''}
                       </div>
                     `;
                   }).join('')}
-                </div>
+                </nav>
               </div>
             </div>
 
-            <div class="px-2.5 py-2 rounded-lg border text-[11px] flex items-center justify-between" style="border-color:${brd};color:${sub}">
-              <span>Instagram · Telegram · CRM</span>
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <!-- Bottom Global AI Switch (Billz Track Pill) -->
+            <div class="mt-6 p-3.5 rounded-2xl flex items-center justify-between" style="background:${pal.track}">
+              <div>
+                <div class="text-xs font-extrabold">AI Yordamchi</div>
+                <div class="text-[11px] font-semibold" style="color:${pal.ok}">24/7 javob beryapti</div>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold" style="background:${pal.panel};color:${pal.ok};box-shadow:${pal.shadow}">Yoqiq</span>
             </div>
           </aside>
 
-          <!-- Linear Inset Floating Panel (Center Workspace + Right Live Phone) -->
-          <div class="flex-1 rounded-xl border grid grid-cols-1 lg:grid-cols-12 overflow-hidden min-h-0"
-               style="background:${panel};border-color:${brd};box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+          <!-- BILLZ Main Canvas (px-8 py-7) with grid-cols-[1fr_360px] -->
+          <main class="flex-1 p-5 sm:p-8 overflow-y-auto">
+            <div class="max-w-[1140px] mx-auto space-y-6">
 
-            <!-- Center Dense Linear List (8 cols) -->
-            <div class="lg:col-span-7 xl:col-span-8 border-b lg:border-b-0 lg:border-r flex flex-col min-h-0" style="border-color:${brd}">
-              <div class="h-11 px-4 border-b flex items-center justify-between text-xs" style="border-color:${brd}">
-                <div class="flex items-center gap-2 font-semibold text-[13px]">
-                  ${ringSvg(cur.bar, acc)}
-                  <span>${cur.title}</span>
-                  <span class="mono text-[11px] px-1.5 py-0.5 rounded" style="background:${subtle};color:${sub}">${cur.count}</span>
+              <!-- Top Summary Header + Billz Segmented Track -->
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">${cur.num}. ${cur.name}</h1>
+                  <p class="text-sm font-medium mt-1" style="color:${pal.mut}">${cur.helper}</p>
                 </div>
-                <button class="px-2.5 py-1 rounded-md text-xs font-medium text-white" style="background:${acc}">+ Qo'shish</button>
+
+                <!-- Billz Segmented Track Pill -->
+                <div class="rounded-2xl p-1.5 flex text-xs sm:text-sm font-bold" style="background:${pal.track}">
+                  <button onclick="S.innerTab='main';render()" class="px-4 py-2 rounded-xl transition"
+                          style="${S.innerTab==='main' ? `background:${pal.panel};color:${pal.ink};box-shadow:${pal.shadow}` : `color:${pal.mut}`}">Asosiy</button>
+                  <button onclick="S.innerTab='stats';render()" class="px-4 py-2 rounded-xl transition"
+                          style="${S.innerTab==='stats' ? `background:${pal.panel};color:${pal.ink};box-shadow:${pal.shadow}` : `color:${pal.mut}`}">Bugungi raqamlar</button>
+                </div>
               </div>
 
-              <div class="p-4 space-y-3 overflow-y-auto flex-1">
-                <p class="text-xs" style="color:${sub}">${cur.sub} — ${cur.dropNote}</p>
+              <!-- Quick 3 Friendly Billz KPI Cards -->
+              ${!S.beginner ? `
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="rounded-[20px] p-5" style="background:${pal.panel};box-shadow:${pal.shadow}">
+                    <div class="text-xs font-bold" style="color:${pal.mut}">Mijozlar yozdi (30 kun)</div>
+                    <div class="text-2xl font-extrabold mt-1 tnum">148 kishi</div>
+                  </div>
+                  <div class="rounded-[20px] p-5" style="background:${pal.panel};box-shadow:${pal.shadow}">
+                    <div class="text-xs font-bold" style="color:${pal.mut}">AI o'zi javob berdi</div>
+                    <div class="text-2xl font-extrabold mt-1 tnum" style="color:${pal.ok}">94% (xatosiz)</div>
+                  </div>
+                  <div class="rounded-[20px] p-5" style="background:${pal.panel};box-shadow:${pal.shadow}">
+                    <div class="text-xs font-bold" style="color:${pal.mut}">Telefon raqam qoldirdi</div>
+                    <div class="text-2xl font-extrabold mt-1 tnum" style="color:${pal.brand}">34 ta xaridor</div>
+                  </div>
+                </div>
+              ` : ''}
 
-                <div class="rounded-lg border divide-y" style="border-color:${brd};background:${subtle}">
-                  ${cur.items.map(it => `
-                    <div class="px-3.5 py-3 flex items-center justify-between gap-3 text-xs" style="border-color:${brd}">
-                      <div class="min-w-0">
-                        <div class="font-medium text-[13px] truncate">${it.k}</div>
-                        <div class="text-[11px] mt-0.5 truncate" style="color:${sub}">${it.v}</div>
+              <!-- BILLZ Signature [1fr _ 360px] Two-Card Split -->
+              <div class="grid grid-cols-1 xl:grid-cols-[1fr_370px] gap-6 items-start">
+                <!-- Left Main Borderless Card -->
+                <div class="rounded-[22px] p-6 space-y-4" style="background:${pal.panel};box-shadow:${pal.shadow}">
+                  <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold">${cur.headline}</h2>
+                    <span class="px-3 py-1 rounded-xl text-xs font-bold" style="background:${pal.soft};color:${pal.brand}">${cur.badge}</span>
+                  </div>
+                  ${renderCenterBody(cur, pal)}
+                </div>
+
+                <!-- Right 370px Live Customer Phone Card -->
+                ${renderPhoneCard(cur, pal)}
+              </div>
+
+            </div>
+          </main>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       2. STAN STORE (Creator Beginner Stack + Right iPhone)
+       ===================================================================== */
+    function renderStanFull(app, steps, cur) {
+      const d = S.dark;
+      const pal = {
+        surface: d ? "#12131C" : "#F7F8FC",
+        panel:   d ? "#1B1D2B" : "#FFFFFF",
+        track:   d ? "#25283B" : "#F2F4FA",
+        line:    d ? "#2F334B" : "#E6E9F4",
+        ink:     d ? "#F8FAFC" : "#141624",
+        mut:     d ? "#94A3B8" : "#687089",
+        brand:   "#5B4CFF",
+        soft:    d ? "rgba(91,76,255,0.2)" : "#EEECFF",
+        ok:      "#10B981",
+        okSoft:  d ? "rgba(16,185,129,0.16)" : "#ECFDF5",
+        warn:    "#F59E0B",
+        warnSoft:d ? "rgba(245,158,11,0.16)" : "#FFFBEB",
+        shadow:  d ? "0 4px 20px rgba(0,0,0,0.4)" : "0 4px 20px rgba(20,22,36,0.05)",
+        borderCss: `1px solid ${d ? "#2F334B" : "#E6E9F4"}`
+      };
+
+      app.style.background = pal.surface;
+      app.style.color = pal.ink;
+      app.innerHTML = `
+        <div class="flex-1 max-w-[1260px] w-full mx-auto p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <!-- Left Numbered 1..5 Creator Cards -->
+          <div class="lg:col-span-7 space-y-3.5">
+            <div class="mb-2">
+              <h1 class="text-2xl font-extrabold">Instagram avto-sotuvchini 5 qadamda yuriting</h1>
+              <p class="text-sm font-medium mt-0.5" style="color:${pal.mut}">Chapda murakkab menyu yo'q — shunchaki 1 dan 5 gacha bosib chiqing:</p>
+            </div>
+            ${steps.map(s => {
+              const active = s.id === cur.id;
+              return `
+                <div onclick="setStep(${s.id})" class="cursor-pointer rounded-[22px] p-5 transition"
+                     style="background:${pal.panel};box-shadow:${pal.shadow};border:2px solid ${active ? pal.brand : pal.line}">
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                      <span class="w-9 h-9 rounded-full flex items-center justify-center text-white font-extrabold text-sm shrink-0"
+                            style="background:${active ? pal.brand : (s.done ? pal.ok : pal.mut)}">${s.done && !active ? '✓' : s.num}</span>
+                      <div>
+                        <div class="text-base font-extrabold">${s.name}</div>
+                        <div class="text-xs font-medium" style="color:${pal.mut}">${s.sub}</div>
                       </div>
-                      ${it.st === "O'rgatish" && !S.taught
-                        ? `<button onclick="teachNow()" class="shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-white" style="background:${acc}">+ O'rgatish</button>`
-                        : `<span class="mono text-[11px] px-2 py-0.5 rounded border shrink-0" style="border-color:${brd};color:${sub}">${S.taught && it.st==="O'rgatish" ? "Tayyor ✓" : it.st}</span>`
-                      }
                     </div>
-                  `).join('')}
+                    <span class="px-3 py-1 rounded-full text-xs font-bold" style="background:${active ? pal.soft : pal.track};color:${active ? pal.brand : pal.mut}">${s.badge}</span>
+                  </div>
+                  ${active ? `<div class="mt-4 pt-4 border-t" style="border-color:${pal.line}">${renderCenterBody(cur, pal)}</div>` : ''}
                 </div>
-              </div>
-            </div>
+              `;
+            }).join('')}
+          </div>
 
-            <!-- Right Inspector & Live Simulator (4 cols) -->
-            <div class="lg:col-span-5 xl:col-span-4 p-4 overflow-y-auto" style="background:${subtle}">
-              ${renderPhonePane(cur, { txt, sub, brd, acc, subtle: hover, phoneBg: panel, shadow: 'none', btnBg: acc })}
-            </div>
+          <!-- Right Sticky iPhone Preview -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            ${renderPhoneCard(cur, pal)}
           </div>
         </div>
       `;
     }
 
     /* =====================================================================
-       3. SHOPIFY POLARIS ADMIN DESIGN SYSTEM
+       3. SQUARE DASHBOARD (Retail Setup Checklist + Accordion + Phone)
        ===================================================================== */
-    function renderShopify(vp, cur) {
+    function renderSquareFull(app, steps, cur) {
       const d = S.dark;
-      const topBar = "#1A1A1A";
-      const canvas = d ? "#111213" : "#F1F1F1";
-      const sidebar = d ? "#18191B" : "#EBEBEB";
-      const card = d ? "#1E2022" : "#FFFFFF";
-      const subtle = d ? "#272A2D" : "#F7F7F7";
-      const brd = d ? "#323539" : "#E3E3E3";
-      const txt = d ? "#F1F1F1" : "#1A1A1A";
-      const sub = d ? "#9DA2A8" : "#616161";
-      const acc = "#047B5D";
-      const bevelShadow = d ? "0 1px 0 rgba(0,0,0,0.5)" : "0 1px 0 rgba(26,26,26,0.07)";
-      const bevelBtn = "linear-gradient(180deg, #323232 0%, #1A1A1A 100%)";
-      const bevelBtnShadow = "inset 0 1px 0 rgba(255,255,255,0.22), 0 1px 2px rgba(0,0,0,0.2)";
+      const pal = {
+        surface: d ? "#13161A" : "#F2F4F7",
+        panel:   d ? "#1D2127" : "#FFFFFF",
+        track:   d ? "#282D35" : "#F8F9FB",
+        line:    d ? "#343B46" : "#E4E7EC",
+        ink:     d ? "#F9FAFB" : "#101828",
+        mut:     d ? "#98A2B3" : "#667085",
+        brand:   "#006AFF",
+        soft:    d ? "rgba(0,106,255,0.18)" : "#EBF3FF",
+        ok:      "#059669",
+        okSoft:  d ? "rgba(5,150,105,0.18)" : "#ECFDF5",
+        warn:    "#D97706",
+        warnSoft:d ? "rgba(217,119,6,0.18)" : "#FFFBEB",
+        shadow:  "0 1px 3px rgba(16,24,40,0.06)",
+        borderCss: `1px solid ${d ? "#343B46" : "#E4E7EC"}`
+      };
 
-      vp.style.background = canvas;
-      vp.style.color = txt;
-      vp.innerHTML = `
-        <div class="flex-1 flex flex-col">
-          <!-- Shopify Signature #1A1A1A Top Chrome -->
-          <header class="h-12 px-4 flex items-center justify-between text-white text-xs" style="background:${topBar}">
-            <div class="flex items-center gap-2.5">
-              <span class="w-6 h-6 rounded-md bg-[#95BF47] text-[#1A1A1A] font-extrabold flex items-center justify-center text-xs">CF</span>
-              <span class="font-bold text-sm tracking-tight">ChatFlow</span>
-              <span class="text-neutral-400 text-xs">· SmartTech Savdo</span>
-            </div>
-            <div class="hidden md:flex items-center w-80 px-3 py-1.5 rounded-lg bg-[#303030] border border-white/10 text-neutral-300 justify-between">
-              <span>Mijoz, mahsulot yoki qoida qidirish</span>
-              <kbd class="mono text-[10px] text-neutral-400">⌘K</kbd>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#047B5D] text-white">● AI Sotuvchi Yoqiq</span>
-            </div>
-          </header>
+      const doneCount = steps.filter(x => x.done).length;
+      const pct = Math.round((doneCount / 5) * 100);
 
-          <!-- 3-Column Polaris Workspace -->
-          <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
-            <!-- Left Vertical Merchant Flow -->
-            <aside class="lg:col-span-3 p-3.5 border-b lg:border-b-0 lg:border-r space-y-1.5" style="background:${sidebar};border-color:${brd}">
-              <div class="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider" style="color:${sub}">Savdo oqimi (1 → 5)</div>
-              ${FLOW_STEPS.map((st, idx) => {
-                const active = st.id === S.step;
+      app.style.background = pal.surface;
+      app.style.color = pal.ink;
+      app.innerHTML = `
+        <div class="flex-1 max-w-[1260px] w-full mx-auto p-5 sm:p-8 space-y-6">
+          <!-- Square Setup Progress Bar -->
+          <div class="rounded-2xl p-5 border flex flex-wrap items-center justify-between gap-4" style="background:${pal.panel};border-color:${pal.line}">
+            <div class="space-y-1 flex-1 min-w-[240px]">
+              <div class="flex items-center justify-between text-sm font-extrabold">
+                <span>ChatFlow savdo yo'riqnomasi: 5 qadamdan ${doneCount} tasi tayyor</span>
+                <span style="color:${pal.brand}">${pct}%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full overflow-hidden" style="background:${pal.surface}">
+                <div class="h-full rounded-full transition-all" style="width:${Math.max(pct, 15)}%;background:${pal.brand}"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 rounded-2xl border divide-y overflow-hidden" style="background:${pal.panel};border-color:${pal.line}">
+              ${steps.map(s => {
+                const active = s.id === cur.id;
                 return `
-                  <div>
-                    <button onclick="setStep(${st.id})" class="w-full p-2.5 rounded-xl text-left flex items-center justify-between transition border"
-                            style="background:${active ? card : 'transparent'};border-color:${active ? brd : 'transparent'};box-shadow:${active ? bevelShadow : 'none'}">
-                      <div class="min-w-0">
-                        <div class="text-[13px] font-semibold truncate">${st.code}. ${st.short}</div>
-                        <div class="text-[11px] truncate" style="color:${sub}">${st.dropNote}</div>
+                  <div style="border-color:${pal.line}">
+                    <button onclick="setStep(${s.id})" class="w-full p-5 flex items-center justify-between text-left">
+                      <div class="flex items-center gap-3.5">
+                        <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold border"
+                              style="background:${s.done ? pal.ok : 'transparent'};border-color:${s.done ? pal.ok : pal.line};color:${s.done ? '#FFF' : pal.ink}">
+                          ${s.done ? '✓' : s.num}
+                        </span>
+                        <div>
+                          <div class="text-base font-extrabold">${s.name}</div>
+                          <div class="text-xs font-medium" style="color:${pal.mut}">${s.sub}</div>
+                        </div>
                       </div>
-                      <span class="tnum text-xs font-bold px-2 py-0.5 rounded-md shrink-0" style="background:${subtle}">${st.count}</span>
+                      <span class="text-xs font-bold" style="color:${pal.brand}">${active ? 'Yopish ▲' : 'Ochish ▼'}</span>
                     </button>
-                    ${idx < 4 ? `<div class="h-1.5 border-l-2 ml-5" style="border-color:${brd}"></div>` : ''}
+                    ${active ? `<div class="px-5 pb-5">${renderCenterBody(cur, pal)}</div>` : ''}
                   </div>
                 `;
               }).join('')}
-            </aside>
+            </div>
 
-            <!-- Center Polaris Bevel Cards -->
-            <main class="lg:col-span-5 p-5 overflow-y-auto space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <h1 class="text-lg font-bold">${cur.title}</h1>
-                  <p class="text-xs" style="color:${sub}">${cur.sub}</p>
-                </div>
-                <button class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white shrink-0" style="background:${bevelBtn};box-shadow:${bevelBtnShadow}">
-                  Sozlash
-                </button>
-              </div>
-
-              <!-- Polaris Bevel Card Container -->
-              <div class="rounded-xl border divide-y overflow-hidden" style="background:${card};border-color:${brd};box-shadow:${bevelShadow}">
-                ${cur.items.map(it => `
-                  <div class="p-4 flex items-center justify-between gap-3" style="border-color:${brd}">
-                    <div class="space-y-0.5">
-                      <div class="text-[13px] font-semibold">${it.k}</div>
-                      <div class="text-xs" style="color:${sub}">${it.v}</div>
-                    </div>
-                    ${it.st === "O'rgatish" && !S.taught
-                      ? `<button onclick="teachNow()" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold text-white" style="background:${bevelBtn};box-shadow:${bevelBtnShadow}">+ O'rgatish</button>`
-                      : `<span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background:rgba(4,123,93,0.12);color:${acc}">${S.taught && it.st==="O'rgatish" ? "Qo'shildi ✓" : it.st}</span>`
-                    }
-                  </div>
-                `).join('')}
-              </div>
-            </main>
-
-            <!-- Right Live Preview Card -->
-            <div class="lg:col-span-4 p-5 border-t lg:border-t-0 lg:border-l overflow-y-auto" style="border-color:${brd}">
-              ${renderPhonePane(cur, { txt, sub, brd, acc, subtle, phoneBg: card, shadow: bevelShadow, btnBg: bevelBtn, btnShadow: bevelBtnShadow })}
+            <div class="lg:col-span-5">
+              ${renderPhoneCard(cur, pal)}
             </div>
           </div>
         </div>
@@ -716,99 +757,55 @@
     }
 
     /* =====================================================================
-       4. STRIPE WORKBENCH + INTERCOM FIN DESIGN SYSTEM
+       4. TALLY / NOTION NOTEBOOK (Calm Zero-Box Document Feel)
        ===================================================================== */
-    function renderStripe(vp, cur) {
+    function renderTallyFull(app, steps, cur) {
       const d = S.dark;
-      const bg = d ? "#0A111F" : "#F6F9FC";
-      const card = d ? "#101B2E" : "#FFFFFF";
-      const subtle = d ? "#16243D" : "#F0F4F9";
-      const brd = d ? "#213252" : "#E3E8EE";
-      const txt = d ? "#F8FAFC" : "#0A2540";
-      const sub = d ? "#94A3B8" : "#50617A";
-      const acc = "#533AFD";
-      const stripeShadow = d ? "0 2px 6px rgba(0,0,0,0.4)" : "0 2px 5px -1px rgba(50,50,93,0.08), 0 1px 3px -1px rgba(0,0,0,0.05)";
+      const pal = {
+        surface: d ? "#191919" : "#FFFFFF",
+        panel:   d ? "#202020" : "#FFFFFF",
+        track:   d ? "#262626" : "#F7F7F5",
+        line:    d ? "#333333" : "#EAEAE6",
+        ink:     d ? "#F1F1EF" : "#111111",
+        mut:     d ? "#9B9A97" : "#73726E",
+        brand:   "#0070D7",
+        soft:    d ? "rgba(0,112,215,0.2)" : "#EBF5FF",
+        ok:      "#0F7B6C",
+        okSoft:  d ? "rgba(15,123,108,0.2)" : "#EDF6F5",
+        warn:    "#D9730D",
+        warnSoft:d ? "rgba(217,115,13,0.2)" : "#FAEBDD",
+        shadow:  "none",
+        borderCss: `1px solid ${d ? "#333333" : "#EAEAE6"}`
+      };
 
-      vp.style.background = bg;
-      vp.style.color = txt;
-      vp.innerHTML = `
-        <div class="flex-1 flex flex-col">
-          <!-- Stripe Clean Header -->
-          <header class="h-12 border-b px-5 flex items-center justify-between text-xs" style="background:${card};border-color:${brd}">
-            <div class="flex items-center gap-3">
-              <span class="font-bold text-sm tracking-tight" style="color:${acc}">ChatFlow</span>
-              <span style="color:${brd}">|</span>
-              <span class="font-semibold">Konversiya va AI Boshqaruv Pulti</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="mono text-[11px] px-2 py-0.5 rounded border" style="border-color:${brd};color:${sub}">90/90 AI Sifat Testi: O'TGAN</span>
-              <span class="px-2.5 py-1 rounded-md text-white font-semibold text-[11px]" style="background:${acc}">AI Faol</span>
-            </div>
-          </header>
+      app.style.background = pal.surface;
+      app.style.color = pal.ink;
+      app.innerHTML = `
+        <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+          <aside class="lg:w-60 shrink-0 p-4 border-b lg:border-b-0 lg:border-r space-y-1" style="background:${pal.track};border-color:${pal.line}">
+            <div class="px-2.5 py-2 font-extrabold text-sm">ChatFlow Daftar</div>
+            ${steps.map(s => `
+              <button onclick="setStep(${s.id})" class="w-full px-3 py-2 rounded-lg text-left text-sm font-semibold flex items-center justify-between"
+                      style="background:${s.id===cur.id ? (d?'#2F2F2F':'#E8E8E4') : 'transparent'};color:${s.id===cur.id ? pal.ink : pal.mut}">
+                <span>${s.num}. ${s.name}</span>
+                <span class="text-xs">${s.done ? '✓' : ''}</span>
+              </button>
+            `).join('')}
+          </aside>
 
-          <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
-            <!-- Left Vertical Conversion Funnel with Progress Bars (4 cols) -->
-            <div class="lg:col-span-4 p-5 border-b lg:border-b-0 lg:border-r overflow-y-auto space-y-2.5" style="border-color:${brd}">
-              <div class="flex items-center justify-between text-xs font-semibold pb-1">
-                <span>Tepadan-pastga konversiya zanjiri</span>
-                <span class="mono text-[11px]" style="color:${sub}">30 kun</span>
+          <main class="flex-1 p-6 sm:p-10 max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <span class="px-2.5 py-1 rounded-md text-xs font-bold" style="background:${pal.soft};color:${pal.brand}">Qadam ${cur.num} / 5</span>
+                <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">${cur.headline}</h1>
+                <p class="text-sm mt-1.5 leading-relaxed" style="color:${pal.mut}">${cur.helper}</p>
               </div>
-
-              ${FLOW_STEPS.map((st, idx) => {
-                const active = st.id === S.step;
-                return `
-                  <div>
-                    <div onclick="setStep(${st.id})" class="cursor-pointer p-3.5 rounded-lg border transition"
-                         style="background:${card};border-color:${active ? acc : brd};box-shadow:${active ? `0 0 0 1px ${acc}, ${stripeShadow}` : stripeShadow}">
-                      <div class="flex items-center justify-between text-xs font-bold">
-                        <span>${st.code}. ${st.title}</span>
-                        <span class="mono tnum">${st.count} <span class="font-normal" style="color:${sub}">(${st.pct})</span></span>
-                      </div>
-                      <div class="w-full h-1.5 rounded-full mt-2 overflow-hidden" style="background:${subtle}">
-                        <div class="h-full rounded-full transition-all" style="width:${st.bar}%;background:${acc}"></div>
-                      </div>
-                      <div class="text-[11px] mt-1.5 flex justify-between" style="color:${sub}">
-                        <span>${st.dropNote}</span>
-                        <span style="color:${active ? acc : sub}" class="font-semibold">${active ? 'Tanlangan' : ''}</span>
-                      </div>
-                    </div>
-                    ${idx < 4 ? `<div class="h-2 border-l-2 ml-5" style="border-color:${brd}"></div>` : ''}
-                  </div>
-                `;
-              }).join('')}
+              ${renderCenterBody(cur, pal)}
             </div>
-
-            <!-- Middle Stripe Data Workbench (4 cols) -->
-            <div class="lg:col-span-4 p-5 border-b lg:border-b-0 lg:border-r overflow-y-auto space-y-4" style="background:${card};border-color:${brd}">
-              <div class="pb-3 border-b flex items-center justify-between" style="border-color:${brd}">
-                <div>
-                  <span class="mono text-[11px] font-semibold" style="color:${acc}">BOSQICH ${cur.code}</span>
-                  <h2 class="text-base font-bold mt-0.5">${cur.title}</h2>
-                </div>
-                <button class="px-3 py-1.5 rounded-md text-xs font-semibold text-white" style="background:${acc}">+ Qoida</button>
-              </div>
-
-              <div class="space-y-2.5">
-                ${cur.items.map(it => `
-                  <div class="p-3 rounded-lg border space-y-1" style="background:${bg};border-color:${brd}">
-                    <div class="flex items-start justify-between gap-2">
-                      <span class="text-xs font-bold">${it.k}</span>
-                      ${it.st === "O'rgatish" && !S.taught
-                        ? `<button onclick="teachNow()" class="shrink-0 px-2.5 py-0.5 rounded text-[11px] font-semibold text-white" style="background:${acc}">+ O'rgatish</button>`
-                        : `<span class="mono text-[10px] px-1.5 py-0.5 rounded border shrink-0" style="background:${card};border-color:${brd};color:${sub}">${S.taught && it.st==="O'rgatish" ? "Tayyor ✓" : it.st}</span>`
-                      }
-                    </div>
-                    <p class="text-[11px]" style="color:${sub}">${it.v}</p>
-                  </div>
-                `).join('')}
-              </div>
+            <div class="lg:col-span-5">
+              ${renderPhoneCard(cur, pal)}
             </div>
-
-            <!-- Right Intercom Fin Test & Trace Panel (4 cols) -->
-            <div class="lg:col-span-4 p-5 overflow-y-auto" style="background:${bg}">
-              ${renderPhonePane(cur, { txt, sub, brd, acc, subtle, phoneBg: card, shadow: stripeShadow, btnBg: acc })}
-            </div>
-          </div>
+          </main>
         </div>
       `;
     }
