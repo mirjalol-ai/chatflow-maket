@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatFlow — 4 xil UX va Dizayn Konsepsiyasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Onest', 'Plus Jakarta Sans', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col bg-slate-950 text-slate-100">
+
+  <!-- TOP DESIGN CHOOSER BAR (Mirjalol tanlashi uchun yuqori panel) -->
+  <div class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/95 backdrop-blur-md px-3 sm:px-5 py-2.5">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full">
+        <span class="hidden md:inline-block text-xs font-semibold text-slate-400 mr-1">Variantni tanlang:</span>
+        <button onclick="selectVariant(1)" id="vbtn-1" class="px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold transition whitespace-nowrap"></button>
+        <button onclick="selectVariant(2)" id="vbtn-2" class="px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold transition whitespace-nowrap"></button>
+        <button onclick="selectVariant(3)" id="vbtn-3" class="px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold transition whitespace-nowrap"></button>
+        <button onclick="selectVariant(4)" id="vbtn-4" class="px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold transition whitespace-nowrap"></button>
+      </div>
+
+      <div class="flex items-center gap-2 ml-auto">
+        <button onclick="toggleCompare()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-white/15 bg-white/5 hover:bg-white/10 text-slate-200 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+          <span>Solishtirish</span>
+        </button>
+        <button onclick="toggleTheme()" id="themeBtn" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-white/15 bg-white/10 hover:bg-white/15 text-white transition flex items-center gap-1.5">
+          <span id="themeIcon"></span>
+          <span id="themeLabel">Kunduzgi</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub-strip explaining active variant -->
+    <div id="variantBanner" class="max-w-[1440px] mx-auto mt-2 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300"></div>
+  </div>
+
+  <!-- LIVE INTERACTIVE APP STAGE -->
+  <div id="appRoot" class="flex-1 flex flex-col min-h-0 transition-colors duration-200"></div>
+
+  <!-- COMPARISON MODAL -->
+  <div id="compareModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-4 sm:p-8 overflow-y-auto" onclick="toggleCompare()">
+    <div class="max-w-5xl mx-auto rounded-2xl bg-slate-900 border border-white/15 p-5 sm:p-7 text-slate-100 space-y-5" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-heading text-lg sm:text-xl font-bold">4 ta dizayn variantini yonma-yon solishtirish</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Barcha variantlarda Chatla'dagi ikki qavatli chalkash menyu olib tashlangan va 5 ta mantiqiy bo'limga yig'ilgan.</p>
+        </div>
+        <button onclick="toggleCompare()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-bold">✕</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-white/10 text-slate-400">
+              <th class="py-2.5 pr-4">Mezon</th>
+              <th class="py-2.5 px-3 text-blue-400">1. Fokus Studiya</th>
+              <th class="py-2.5 px-3 text-indigo-400">2. Jonli Pult</th>
+              <th class="py-2.5 px-3 text-orange-400">3. Oqim Zanjiri</th>
+              <th class="py-2.5 pl-3 text-sky-400">4. Avtopilot Orollari</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10">
+            <tr>
+              <td class="py-3 pr-4 font-semibold text-slate-300">Menyu joylashuvi</td>
+              <td class="py-3 px-3">Chapda bitta toza menyu + tepada qadam-tablar</td>
+              <td class="py-3 px-3">Chapda tor ikonka-rels (64px) + 3 ustunli ekran</td>
+              <td class="py-3 px-3">Yon menyu yo'q! Tepada bar + bosiladigan voronka</td>
+              <td class="py-3 pl-3">Suzuvchi yumaloq kapsula + yirik Bento bloklar</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-semibold text-slate-300">Asosiy ketma-ketlik</td>
+              <td class="py-3 px-3">Bugungi natija → Javobsiz savolni 1 bosishda o'rgatish</td>
+              <td class="py-3 px-3">Chapda qoida/narx yozing → O'ngdagi telefonda darhol sinang</td>
+              <td class="py-3 px-3">Izoh → Direct → AI → Lid → Operator zanjiri</td>
+              <td class="py-3 pl-3">"Tinch ekran" + tayyor retsept kartochkalarini yoqish</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-semibold text-slate-300">Rang va kayfiyat</td>
+              <td class="py-3 px-3">Kumush-oq (`#F7F9FC`) va Kobalt ko'k (`#2563EB`)</td>
+              <td class="py-3 px-3">To'q grafit rels (`#12131A`) va Indigo (`#4F46E5`)</td>
+              <td class="py-3 px-3">Mineral oq (`#FAFAFA`), Grafit va Apelsin (`#EA580C`)</td>
+              <td class="py-3 pl-3">Tungi Titan (`#0C1220`) va Okean Moviy (`#0EA5E9`)</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-semibold text-slate-300">Dunyodagi yaqin namuna</td>
+              <td class="py-3 px-3">Linear, Attio, Stripe</td>
+              <td class="py-3 px-3">Intercom Fin 2, Telegram Desktop</td>
+              <td class="py-3 px-3">Vercel, Raycast, Plausible</td>
+              <td class="py-3 pl-3">Sierra AI, Mercury Bank, Apple Bento</td>
+            </tr>
+            <tr>
+              <td class="py-3 pr-4 font-semibold text-slate-300">Kimga eng qulay?</td>
+              <td class="py-3 px-3"><button onclick="selectVariant(1);toggleCompare()" class="px-3 py-1 rounded-lg bg-blue-600 text-white font-semibold">1-ni ko'rish</button></td>
+              <td class="py-3 px-3"><button onclick="selectVariant(2);toggleCompare()" class="px-3 py-1 rounded-lg bg-indigo-600 text-white font-semibold">2-ni ko'rish</button></td>
+              <td class="py-3 px-3"><button onclick="selectVariant(3);toggleCompare()" class="px-3 py-1 rounded-lg bg-orange-600 text-white font-semibold">3-ni ko'rish</button></td>
+              <td class="py-3 pl-3"><button onclick="selectVariant(4);toggleCompare()" class="px-3 py-1 rounded-lg bg-sky-600 text-white font-semibold">4-ni ko'rish</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      variant: 1,
+      dark: false,
+      page: 'home', // 'home' | 'chats' | 'ai' | 'flows' | 'connect'
+      aiTab: 'catalog', // 'catalog' | 'kb' | 'rules' | 'test'
+      funnelStep: 3, // 1..5 for Variant 3
+      taught: false,
+      simMessages: [
+        { from: 'user', text: 'Assalomu alaykum, 4 talik kamera komplekt narxi qancha?' },
+        { from: 'ai', text: 'Vaalaykum assalom! 4 talik kuzatuv to\'plamimiz 2 950 000 so\'m. Ichida o\'rnatib berish va 1 yil kafolat bor. Qaysi hududga o\'rnatmoqchisiz?' }
+      ],
+      recipes: { r1: true, r2: true, r3: false, r4: true }
+    };
+
+    const variantInfo = {
+      1: {
+        title: "1. Fokus Studiya",
+        badge: "Linear & Attio uslubi",
+        accent: "#2563EB",
+        desc: "Ikki qavatli menyu yo'q: chapda 5 ta aniq bo'lim, ichki qadamlar esa sahifa tepasida. Toza kumush-oq va ishonchli kobalt ko'k.",
+        swatches: ["#F7F9FC", "#FFFFFF", "#0F172A", "#2563EB", "#10B981"]
+      },
+      2: {
+        title: "2. Jonli Pult",
+        badge: "Intercom Fin & Split-View",
+        accent: "#4F46E5",
+        desc: "Chapda joy yemaydigan tor ikonka-rels (64px). Har qanday sozlama yoki narxni yozayotganda o'ngdagi Jonli Telefonda darhol sinaysiz.",
+        swatches: ["#12131A", "#F3F4F6", "#FFFFFF", "#4F46E5", "#D97706"]
+      },
+      3: {
+        title: "3. Oqim Zanjiri",
+        badge: "Yon menyusiz · Voronka sxemasi",
+        accent: "#EA580C",
+        desc: "Chap menyu umuman yo'q! Mijoz yo'li (Izoh → Direct → AI → Raqam → Operator) bitta jonli zanjirda ko'rinadi — qaysi bo'g'inni bossangiz, o'sha joy boshqariladi.",
+        swatches: ["#FAFAFA", "#FFFFFF", "#18181B", "#EA580C", "#16A34A"]
+      },
+      4: {
+        title: "4. Avtopilot Orollari",
+        badge: "Sierra AI & Bento",
+        accent: "#0EA5E9",
+        desc: "Suzuvchi yumaloq oynalar va 'Tinch ekran' falsafasi: murakkab jadvallar o'rniga tayyor retsept-kalitlar. Telefondan boshqarishga ham eng qulay.",
+        swatches: ["#0C1220", "#151F32", "#23314B", "#0EA5E9", "#14B8A6"]
+      }
+    };
+
+    function selectVariant(v) {
+      state.variant = v;
+      state.dark = (v === 4);
+      renderAll();
+    }
+
+    function toggleTheme() {
+      state.dark = !state.dark;
+      renderAll();
+    }
+
+    function setPage(p) {
+      state.page = p;
+      renderAll();
+    }
+
+    function setAiTab(t) {
+      state.aiTab = t;
+      renderAll();
+    }
+
+    function setFunnelStep(s) {
+      state.funnelStep = s;
+      if (s === 1 || s === 2) state.page = 'flows';
+      if (s === 3) state.page = 'ai';
+      if (s === 4 || s === 5) state.page = 'chats';
+      renderAll();
+    }
+
+    function teachQuestion() {
+      state.taught = true;
+      renderAll();
+    }
+
+    function toggleRecipe(k) {
+      state.recipes[k] = !state.recipes[k];
+      renderAll();
+    }
+
+    function sendSim(e) {
+      e.preventDefault();
+      const inp = document.getElementById('simInput');
+      if (!inp || !inp.value.trim()) return;
+      const val = inp.value.trim();
+      state.simMessages.push({ from: 'user', text: val });
+      const low = val.toLowerCase();
+      let reply = "Bu savol bo'yicha aniq ma'lumotni mutaxassisimizga uzatdim — tez orada bog'lanamiz. Telefon raqamingizni yozib qoldirasizmi?";
+      if (low.includes('narx') || low.includes('narh') || low.includes('qanch') || low.includes('qanc')) {
+        reply = "Katalogdagi asosiy 4 talik to'plam — 2 950 000 so'm, 8 talik to'plam — 5 400 000 so'm. O'rnatish bepul!";
+      } else if (low.includes('kafolat') || low.includes('garant')) {
+        reply = "Barcha jihozlarga rasmiy 12 oy kafolat beramiz va bepul texnik ko'rik o'tkazamiz.";
+      }
+      state.simMessages.push({ from: 'ai', text: reply });
+      renderAll();
+    }
+
+    function toggleCompare() {
+      document.getElementById('compareModal').classList.toggle('hidden');
+    }
+
+    function icon(name, cls = "w-4 h-4") {
+      const map = {
+        home: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>`,
+        chats: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+        ai: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>`,
+        flows: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+        crm: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+        connect: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+        check: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>`
+      };
+      return map[name] || '';
+    }
+
+    function renderAll() {
+      // Top switcher buttons
+      [1, 2, 3, 4].forEach(i => {
+        const btn = document.getElementById('vbtn-' + i);
+        const info = variantInfo[i];
+        btn.textContent = info.title;
+        if (state.variant === i) {
+          btn.style.backgroundColor = info.accent;
+          btn.style.color = '#FFFFFF';
+          btn.className = "px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-bold shadow-lg transition whitespace-nowrap";
+        } else {
+          btn.style.backgroundColor = 'rgba(255,255,255,0.06)';
+          btn.style.color = '#CBD5E1';
+          btn.className = "px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium hover:bg-white/10 transition whitespace-nowrap";
+        }
+      });
+
+      document.getElementById('themeLabel').textContent = state.dark ? "Tungi rejim" : "Kunduzgi rejim";
+      document.getElementById('themeIcon').innerHTML = state.dark
+        ? '<svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+        : '<svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>';
+
+      const vi = variantInfo[state.variant];
+      const sw = vi.swatches.map(c => `<span class="w-3.5 h-3.5 rounded-full inline-block border border-white/25" style="background:${c}"></span>`).join('');
+      document.getElementById('variantBanner').innerHTML = `
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded-md text-[11px] font-bold text-white shrink-0" style="background:${vi.accent}">${vi.badge}</span>
+          <span class="text-slate-300">${vi.desc}</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="text-slate-400 mr-1">Palitra:</span>${sw}
+        </div>
+      `;
+
+      const root = document.getElementById('appRoot');
+      if (state.variant === 1) renderVariant1(root);
+      if (state.variant === 2) renderVariant2(root);
+      if (state.variant === 3) renderVariant3(root);
+      if (state.variant === 4) renderVariant4(root);
+    }
+
+    /* =====================================================================
+       VARIANT 1: FOKUS STUDIYA (Linear & Attio — Single Sidebar + Top Steps)
+       ===================================================================== */
+    function renderVariant1(root) {
+      const d = state.dark;
+      const bg = d ? "#0B0F19" : "#F7F9FC";
+      const surf = d ? "#111827" : "#FFFFFF";
+      const subtle = d ? "#182234" : "#F1F5F9";
+      const brd = d ? "#1F2A3D" : "#E2E8F0";
+      const txt = d ? "#F8FAFC" : "#0F172A";
+      const sub = d ? "#94A3B8" : "#64748B";
+      const acc = "#2563EB";
+
+      const navs = [
+        { id: 'home', label: 'Bugungi holat', ic: 'home' },
+        { id: 'chats', label: 'Muloqotlar', ic: 'chats', badge: '2' },
+        { id: 'ai', label: 'AI Sotuvchi', ic: 'ai' },
+        { id: 'flows', label: 'Avto-oqimlar', ic: 'flows' },
+        { id: 'connect', label: 'Ulanishlar', ic: 'connect' }
+      ];
+
+      let inner = '';
+      if (state.page === 'home') {
+        inner = `
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 class="font-heading text-2xl font-bold tracking-tight">Bugungi holat</h1>
+                <p class="text-sm mt-0.5" style="color:${sub}">Barcha kanallar barqaror ishlayapti — faqat e'tibor kerak joylar quyida.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="setPage('ai')" class="px-4 py-2 rounded-xl text-xs font-semibold border transition" style="background:${surf};border-color:${brd}">Narx va bilimlarni ko'rish</button>
+                <button onclick="setPage('chats')" class="px-4 py-2 rounded-xl text-xs font-semibold text-white shadow-sm" style="background:${acc}">Muloqotlarni ochish →</button>
+              </div>
+            </div>
+
+            <!-- 4 Clean KPI Blocks -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="p-5 rounded-2xl border" style="background:${surf};border-color:${brd}">
+                <div class="text-xs font-medium" style="color:${sub}">Bugun yozgan mijozlar</div>
+                <div class="font-heading text-3xl font-extrabold mt-1.5">128</div>
+                <div class="text-xs mt-1 text-emerald-500 font-medium">Instagram + Telegram</div>
+              </div>
+              <div class="p-5 rounded-2xl border" style="background:${surf};border-color:${brd}">
+                <div class="text-xs font-medium" style="color:${sub}">AI mustaqil hal qildi</div>
+                <div class="font-heading text-3xl font-extrabold mt-1.5 text-emerald-500">94%</div>
+                <div class="text-xs mt-1" style="color:${sub}">To'qima narx xatosi: 0</div>
+              </div>
+              <div class="p-5 rounded-2xl border" style="background:${surf};border-color:${brd}">
+                <div class="text-xs font-medium" style="color:${sub}">Raqam qoldirgan lidlar</div>
+                <div class="font-heading text-3xl font-extrabold mt-1.5" style="color:${acc}">31 ta</div>
+                <div class="text-xs mt-1" style="color:${sub}">CRM'ga avtomatik tushdi</div>
+              </div>
+              <div class="p-5 rounded-2xl border" style="background:${surf};border-color:${brd}">
+                <div class="text-xs font-medium" style="color:${sub}">Operator kutayotganlar</div>
+                <div class="font-heading text-3xl font-extrabold mt-1.5 text-amber-500">2 ta</div>
+                <div class="text-xs mt-1" style="color:${sub}">O'rtacha javob: 1.8 soniya</div>
+              </div>
+            </div>
+
+            <!-- Actionable Unanswered Questions Box (No clutter!) -->
+            <div class="rounded-2xl border p-5 space-y-4" style="background:${surf};border-color:${brd}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-heading text-base font-bold">AI bazadan topolmagan savollar</h2>
+                  <p class="text-xs mt-0.5" style="color:${sub}">AI bilmagan narsasini to'qimaydi — shu yerda javob yozsangiz, keyingi safar o'zi aytadi.</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold" style="background:${subtle};color:${sub}">${state.taught ? '0 ta qoldi' : '1 ta yangi'}</span>
+              </div>
+
+              ${state.taught ? `
+                <div class="p-4 rounded-xl border flex items-center gap-3 text-sm text-emerald-500 font-medium" style="border-color:${brd};background:${subtle}">
+                  ${icon('check', 'w-5 h-5')} Javob AI xotirasiga qo'shildi! Endi shu mazmundagi savollarga AI o'zi aniq javob beradi.
+                </div>
+              ` : `
+                <div class="p-4 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-color:${brd};background:${subtle}">
+                  <div class="space-y-1">
+                    <div class="text-xs font-semibold text-amber-500">Mijoz #104 · Instagram Direct · 14 daqiqa oldin</div>
+                    <div class="text-sm font-semibold">"Muddatli to'lovga (bo'lib to'lashga) necha oyga berasizlar?"</div>
+                  </div>
+                  <button onclick="teachQuestion()" class="shrink-0 px-4 py-2 rounded-xl text-xs font-semibold text-white" style="background:${acc}">
+                    + Javob yozib AI'ga o'rgatish
+                  </button>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      } else if (state.page === 'ai') {
+        inner = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 class="font-heading text-2xl font-bold">AI Sotuvchi</h1>
+                <p class="text-sm" style="color:${sub}">Ikkinchi yon menyu o'rniga — 4 ta tushunarli qadam tepada joylashgan:</p>
+              </div>
+              <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-500">90 / 90 sifat sinovidan o'tgan</span>
+            </div>
+
+            <!-- Horizontal Capsule Step Tabs -->
+            <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl border" style="background:${surf};border-color:${brd}">
+              ${[
+                ['catalog', '1. Katalog va narxlar (5)'],
+                ['kb', '2. Savol-javob bazasi (88)'],
+                ['rules', '3. Xulq va cheklovlar'],
+                ['test', '4. Sinov oynasi']
+              ].map(([k, lbl]) => `
+                <button onclick="setAiTab('${k}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition"
+                  style="${state.aiTab === k ? `background:${acc};color:#fff` : `color:${sub}`}">${lbl}</button>
+              `).join('')}
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl border space-y-2" style="background:${surf};border-color:${brd}">
+                <div class="flex items-center justify-between">
+                  <span class="font-heading font-bold">4 talik HD Kuzatuv To'plami</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold" style="background:rgba(37,99,235,0.12);color:${acc}">2 950 000 so'm</span>
+                </div>
+                <p class="text-xs leading-relaxed" style="color:${sub}">4 ta tungi ko'rish kamerasi, XVR yozish qurilmasi, 500GB xotira va Toshkent bo'ylab bepul o'rnatish.</p>
+              </div>
+              <div class="p-5 rounded-2xl border space-y-2" style="background:${surf};border-color:${brd}">
+                <div class="flex items-center justify-between">
+                  <span class="font-heading font-bold">8 talik Pro Ofis To'plami</span>
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold" style="background:rgba(37,99,235,0.12);color:${acc}">5 400 000 so'm</span>
+                </div>
+                <p class="text-xs leading-relaxed" style="color:${sub}">8 ta ovoz yozuvchi IP kamera, 1TB xotira, telefondan onlayn ko'rish va 12 oy rasmiy kafolat.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.page === 'chats') {
+        inner = renderSharedChats(surf, subtle, brd, txt, sub, acc);
+      } else {
+        inner = renderSharedFlows(surf, subtle, brd, txt, sub, acc);
+      }
+
+      root.style.background = bg;
+      root.style.color = txt;
+      root.innerHTML = `
+        <div class="flex-1 flex min-h-0">
+          <!-- Single Crisp Left Sidebar -->
+          <aside class="w-52 sm:w-60 shrink-0 border-r p-4 flex flex-col justify-between" style="background:${surf};border-color:${brd}">
+            <div class="space-y-5">
+              <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-xl flex items-center justify-center text-white font-heading font-extrabold text-sm" style="background:${acc}">CF</span>
+                  <div>
+                    <div class="font-heading font-bold text-sm leading-none">ChatFlow</div>
+                    <div class="text-[11px] mt-1" style="color:${sub}">SmartTech · Namuna</div>
+                  </div>
+                </div>
+              </div>
+
+              <nav class="space-y-1">
+                ${navs.map(n => {
+                  const active = state.page === n.id;
+                  return `
+                    <button onclick="setPage('${n.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-semibold transition"
+                      style="${active ? `background:rgba(37,99,235,0.12);color:${ d ? '#60A5FA' : acc }` : `color:${sub}`}">
+                      <span class="flex items-center gap-2.5">${icon(n.ic)} <span>${n.label}</span></span>
+                      ${n.badge ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold text-white" style="background:${acc}">${n.badge}</span>` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </nav>
+            </div>
+
+            <div class="p-3 rounded-xl border space-y-2 text-xs" style="background:${subtle};border-color:${brd}">
+              <div class="flex items-center justify-between font-semibold">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> AI Sotuvchi</span>
+                <span class="text-emerald-500">Faol</span>
+              </div>
+              <div style="color:${sub}">Instagram va Telegram ulangan</div>
+            </div>
+          </aside>
+
+          <!-- Main Area -->
+          <main class="flex-1 overflow-y-auto p-5 sm:p-8">
+            <div class="max-w-5xl mx-auto">${inner}</div>
+          </main>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       VARIANT 2: JONLI PULT (Intercom Fin — Narrow Dark Rail + Split Phone)
+       ===================================================================== */
+    function renderVariant2(root) {
+      const d = state.dark;
+      const rail = "#12131A";
+      const bg = d ? "#13151E" : "#F3F4F6";
+      const surf = d ? "#1B1E2B" : "#FFFFFF";
+      const brd = d ? "#2A2F42" : "#E5E7EB";
+      const txt = d ? "#F9FAFB" : "#111827";
+      const sub = d ? "#9CA3AF" : "#6B7280";
+      const acc = "#4F46E5";
+
+      const navs = [
+        { id: 'home', label: 'Pult', ic: 'home' },
+        { id: 'chats', label: 'Chatlar', ic: 'chats' },
+        { id: 'ai', label: 'AI Bilim', ic: 'ai' },
+        { id: 'flows', label: 'Qoidalar', ic: 'flows' },
+        { id: 'connect', label: 'Kanallar', ic: 'connect' }
+      ];
+
+      root.style.background = bg;
+      root.style.color = txt;
+      root.innerHTML = `
+        <div class="flex-1 flex min-h-0">
+          <!-- 68px Icon Rail -->
+          <aside class="w-[68px] shrink-0 flex flex-col items-center py-4 justify-between text-white" style="background:${rail}">
+            <div class="space-y-3 flex flex-col items-center">
+              <div class="w-10 h-10 rounded-2xl flex items-center justify-center font-heading font-extrabold text-sm shadow-md" style="background:${acc}">CF</div>
+              <div class="w-8 h-px bg-white/10 my-1"></div>
+              ${navs.map(n => {
+                const active = state.page === n.id;
+                return `
+                  <button onclick="setPage('${n.id}')" title="${n.label}" class="group flex flex-col items-center gap-1 w-14 py-2 rounded-xl transition ${active ? 'bg-white/15 text-white' : 'text-slate-400 hover:text-white hover:bg-white/5'}">
+                    ${icon(n.ic, 'w-5 h-5')}
+                    <span class="text-[10px] font-semibold">${n.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="flex flex-col items-center gap-1 text-[10px] text-emerald-400 font-semibold">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span>YONIQ</span>
+            </div>
+          </aside>
+
+          <!-- Split Center Workspace + Permanent Right Live Phone Simulator -->
+          <div class="flex-1 grid lg:grid-cols-12 min-h-0">
+            <!-- Left/Center Control Workspace (7 cols) -->
+            <div class="lg:col-span-7 xl:col-span-8 p-5 sm:p-7 overflow-y-auto border-r space-y-5" style="background:${surf};border-color:${brd}">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b" style="border-color:${brd}">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider" style="color:${acc}">Yonma-yon boshqaruv pulti</span>
+                  <h1 class="font-heading text-xl sm:text-2xl font-bold mt-0.5">Chapda sozlang — O'ngdagi telefonda darhol sinang</h1>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-500">Operator kutayotgan: 1</span>
+              </div>
+
+              ${state.page === 'chats' ? renderSharedChats(surf, bg, brd, txt, sub, acc) : `
+                <div class="space-y-4">
+                  <div class="p-4 rounded-2xl border space-y-2" style="background:${bg};border-color:${brd}">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold uppercase" style="color:${acc}">1. Katalogdagi faol mahsulot</span>
+                      <span class="text-xs font-semibold text-emerald-500">Narx himoyasi yoqiq</span>
+                    </div>
+                    <div class="font-heading font-bold text-base">4 talik Kuzatuv To'plami — 2 950 000 so'm</div>
+                    <p class="text-xs" style="color:${sub}">Mijoz xato yozsa ham ("kamra narhi qanca", "ustanovka bormi") AI aynan shu tasdiqlangan narxni aytadi, o'zidan narx to'qimaydi.</p>
+                  </div>
+
+                  <div class="p-4 rounded-2xl border space-y-2" style="background:${bg};border-color:${brd}">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold uppercase" style="color:${acc}">2. Reels va Izoh qoidasi</span>
+                      <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-semibold">Faol · 144 marta ishladi</span>
+                    </div>
+                    <div class="font-heading font-bold text-base">Izohda "narx" yoki "+" yozilsa → 2 soniyada Direct</div>
+                    <p class="text-xs" style="color:${sub}">Izoh ostiga qisqa javob yozadi va Direct'ga tugmali xabar yuboradi. Obuna bo'lmaganlarga muloyim eslatma chiqadi.</p>
+                  </div>
+
+                  <div class="p-4 rounded-2xl border space-y-2" style="background:${bg};border-color:${brd}">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold uppercase text-amber-500">3. AI javob bermaydigan holat</span>
+                      <span class="text-xs font-semibold" style="color:${sub}">Telegram botga tushadi</span>
+                    </div>
+                    <div class="font-heading font-bold text-base">Bazada yo'q savol → Operatorga uzatish</div>
+                    <p class="text-xs" style="color:${sub}">Operator Telegram'dan javob yozishi bilan mijozning Instagram Direct'iga boradi va AI suhbatga aralashmay jim turadi.</p>
+                  </div>
+                </div>
+              `}
+            </div>
+
+            <!-- Right Permanent Live Phone Tester (5 cols) -->
+            <div class="lg:col-span-5 xl:col-span-4 p-5 flex flex-col justify-between" style="background:${bg}">
+              <div class="max-w-sm mx-auto w-full space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-heading font-bold text-sm">Jonli Telefon Sinovi</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-semibold">Bazaga yozilmaydi (Xavfsiz)</span>
+                </div>
+
+                <!-- Phone Frame -->
+                <div class="rounded-[26px] border-2 p-3.5 shadow-xl flex flex-col justify-between h-[420px]" style="background:${surf};border-color:${brd}">
+                  <div class="pb-2.5 border-b flex items-center justify-between text-xs" style="border-color:${brd}">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-full flex items-center justify-center text-white font-bold text-xs" style="background:${acc}">ST</span>
+                      <div>
+                        <div class="font-bold">SmartTech Direct</div>
+                        <div class="text-[11px] text-emerald-500">AI Sotuvchi · Onlayn</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex-1 overflow-y-auto py-3 space-y-2.5 text-xs">
+                    ${state.simMessages.map(m => m.from === 'user'
+                      ? `<div class="px-3 py-2 rounded-2xl rounded-bl-sm max-w-[82%]" style="background:${bg}">${m.text}</div>`
+                      : `<div class="px-3 py-2 rounded-2xl rounded-br-sm text-white ml-auto max-w-[88%]" style="background:${acc}">${m.text}</div>`
+                    ).join('')}
+                  </div>
+
+                  <form onsubmit="sendSim(event)" class="pt-2 border-t flex items-center gap-1.5" style="border-color:${brd}">
+                    <input id="simInput" type="text" placeholder="Savol yozib sinab ko'ring (masalan: kafolat)..." class="flex-1 text-xs px-3 py-2 rounded-xl border outline-none bg-transparent" style="border-color:${brd}" />
+                    <button type="submit" class="px-3 py-2 rounded-xl text-xs font-bold text-white shrink-0" style="background:${acc}">Yuborish</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       VARIANT 3: OQIM ZANJIRI (Zero Sidebar · Top Bar + Clickable 5-Step Funnel)
+       ===================================================================== */
+    function renderVariant3(root) {
+      const d = state.dark;
+      const bg = d ? "#09090B" : "#FAFAFA";
+      const surf = d ? "#141417" : "#FFFFFF";
+      const subtle = d ? "#1C1C21" : "#F4F4F5";
+      const brd = d ? "#27272A" : "#E4E4E7";
+      const txt = d ? "#FAFAFA" : "#18181B";
+      const sub = d ? "#A1A1AA" : "#71717A";
+      const acc = "#EA580C";
+
+      const steps = [
+        { id: 1, title: "1. Reels va Izohlar", count: "148 ta", sub: "Izoh qoldirganlar" },
+        { id: 2, title: "2. Direct xabar ketdi", count: "144 ta", sub: "97% yetkazildi" },
+        { id: 3, title: "3. AI suhbatlashdi", count: "96 ta", sub: "To'qima narx: 0" },
+        { id: 4, title: "4. Raqam olindi (Lid)", count: "34 ta", sub: "CRM'ga tushdi" },
+        { id: 5, title: "5. Operatorga o'tdi", count: "2 ta", sub: "Javob kutmoqda" }
+      ];
+
+      let stepDetail = '';
+      if (state.funnelStep === 1 || state.funnelStep === 2) {
+        stepDetail = renderSharedFlows(surf, subtle, brd, txt, sub, acc);
+      } else if (state.funnelStep === 3) {
+        stepDetail = `
+          <div class="rounded-2xl border p-6 space-y-4" style="background:${surf};border-color:${brd}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase" style="color:${acc}">3-bo'g'in tanlandi</span>
+                <h2 class="font-heading text-xl font-bold mt-0.5">AI Sotuvchi bilimi va narxlar katalogi</h2>
+              </div>
+              <button class="px-4 py-2 rounded-xl text-xs font-bold text-white" style="background:${ d ? acc : '#18181B' }">+ Yangi mahsulot / javob qo'shish</button>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-4 rounded-xl border" style="background:${subtle};border-color:${brd}">
+                <div class="font-bold text-sm">5 ta mahsulot</div>
+                <div class="mt-1" style="color:${sub}">Aniq narx va tavsiflari kiritilgan</div>
+              </div>
+              <div class="p-4 rounded-xl border" style="background:${subtle};border-color:${brd}">
+                <div class="font-bold text-sm">88 ta savol-javob</div>
+                <div class="mt-1" style="color:${sub}">Lotin, kirill, ruscha va xato yozuvlarni taniydi</div>
+              </div>
+              <div class="p-4 rounded-xl border" style="background:${subtle};border-color:${brd}">
+                <div class="font-bold text-sm text-emerald-500">90 / 90 sifat testi</div>
+                <div class="mt-1" style="color:${sub}">Til adashishi: 0 · Narx to'qish: 0</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        stepDetail = renderSharedChats(surf, subtle, brd, txt, sub, acc);
+      }
+
+      root.style.background = bg;
+      root.style.color = txt;
+      root.innerHTML = `
+        <div class="flex-1 flex flex-col">
+          <!-- Single Top Bar (NO SIDEBAR AT ALL!) -->
+          <header class="border-b px-4 sm:px-8 h-14 flex items-center justify-between gap-4" style="background:${surf};border-color:${brd}">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full" style="background:${acc}"></span>
+              <span class="font-heading font-extrabold text-base tracking-tight">ChatFlow</span>
+              <span class="text-xs px-2.5 py-1 rounded-lg border font-semibold" style="border-color:${brd};color:${sub}">SmartTech</span>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-1 text-xs font-semibold">
+              ${[
+                [3, 'Oqim markazi'],
+                [5, 'Jonli chatlar (2)'],
+                [3, 'AI Xotira'],
+                [1, 'Avto-javoblar']
+              ].map(([st, lbl], idx) => `
+                <button onclick="setFunnelStep(${st})" class="px-3 py-1.5 rounded-lg transition" style="${idx === 0 ? `background:rgba(234,88,12,0.12);color:${acc}` : `color:${sub}`}">${lbl}</button>
+              `).join('')}
+            </nav>
+
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500">● AI SOTUVCHI YONIQ</span>
+            </div>
+          </header>
+
+          <!-- Centered Wide Pipeline Canvas -->
+          <main class="flex-1 p-4 sm:p-8 max-w-6xl w-full mx-auto space-y-6">
+            <div>
+              <h1 class="font-heading text-xl sm:text-2xl font-bold">Mijoz oqimi zanjiri</h1>
+              <p class="text-xs sm:text-sm mt-0.5" style="color:${sub}">Menyu qidirib o'tirmaysiz: quyidagi 5 qadamdan istalgan birini bossangiz, o'sha bo'g'in sozlamalari yoki chatlari ochiladi.</p>
+            </div>
+
+            <!-- 5 Connected Steps -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              ${steps.map(s => {
+                const active = state.funnelStep === s.id;
+                return `
+                  <button onclick="setFunnelStep(${s.id})" class="text-left p-4 rounded-2xl transition border-2"
+                    style="background:${surf};border-color:${active ? acc : brd}">
+                    <div class="text-xs font-semibold" style="color:${active ? acc : sub}">${s.title}</div>
+                    <div class="font-heading text-2xl font-extrabold mt-1.5">${s.count}</div>
+                    <div class="text-[11px] mt-1" style="color:${sub}">${s.sub}</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Selected Step Live Panel -->
+            ${stepDetail}
+          </main>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       VARIANT 4: AVTOPILOT OROLLARI (Floating Bento Deck · Zero-Noise)
+       ===================================================================== */
+    function renderVariant4(root) {
+      const d = state.dark;
+      const bg = d ? "#0C1220" : "#EEF2F6";
+      const surf = d ? "#151F32" : "#FFFFFF";
+      const subtle = d ? "#1C2942" : "#F1F5F9";
+      const brd = d ? "#243450" : "#CBD5E1";
+      const txt = d ? "#F1F5F9" : "#0F172A";
+      const sub = d ? "#94A3B8" : "#64748B";
+      const acc = "#0EA5E9";
+
+      const recipesList = [
+        { key: 'r1', title: 'Reels izohidan Direct\'ga', desc: 'Mijoz izoh yozishi bilan 2 soniyada shaxsiy xabar va havolali tugma boradi.' },
+        { key: 'r2', title: 'Obunani tekshirib sovg\'a berish', desc: 'Obuna bo\'lmaganga eslatma chiqadi, obuna bo\'lgach va\'da qilingan fayl/havola ochiladi.' },
+        { key: 'r3', title: 'Javob yozmagan mijozga eslatma', desc: 'Mijoz narxni bilib jim bo\'lib qolsa, muloyim eslatma yuboradi ("rahmat" desa bezovta qilmaydi).' },
+        { key: 'r4', title: 'Telegram orqali operator ulanishi', desc: 'AI bilmagan savol Telegram botga keladi; operator javob yozsa, AI jim turadi.' }
+      ];
+
+      root.style.background = bg;
+      root.style.color = txt;
+      root.innerHTML = `
+        <div class="flex-1 p-3 sm:p-5 flex flex-col lg:flex-row gap-4 max-w-[1440px] w-full mx-auto">
+          <!-- Floating Capsule Menu -->
+          <aside class="lg:w-60 shrink-0 rounded-[24px] border p-4 flex lg:flex-col justify-between items-center lg:items-stretch gap-3 shadow-lg" style="background:${surf};border-color:${brd}">
+            <div class="flex lg:flex-col items-center lg:items-stretch gap-2 w-full">
+              <div class="flex items-center gap-2.5 px-2 py-1">
+                <span class="w-8 h-8 rounded-2xl flex items-center justify-center text-white font-heading font-extrabold text-xs" style="background:${acc}">CF</span>
+                <span class="font-heading font-bold text-base">ChatFlow</span>
+              </div>
+
+              <div class="flex lg:flex-col gap-1 overflow-x-auto no-scrollbar lg:mt-4">
+                ${[
+                  ['home', 'Avtopilot pulti'],
+                  ['chats', 'Chatlar (2)'],
+                  ['ai', 'AI Bilimi'],
+                  ['flows', 'Tayyor retseptlar']
+                ].map(([id, lbl]) => `
+                  <button onclick="setPage('${id}')" class="px-3.5 py-2.5 rounded-2xl text-xs sm:text-[13px] font-semibold text-left whitespace-nowrap transition"
+                    style="${state.page === id ? `background:rgba(14,165,233,0.18);color:${ d ? '#38BDF8' : '#0284C7' }` : `color:${sub}`}">${lbl}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="hidden lg:block p-3.5 rounded-2xl border text-xs space-y-1" style="background:${subtle};border-color:${brd}">
+              <div class="flex items-center gap-2 font-bold text-teal-400">
+                <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span> Tizim tinch ishlayapti
+              </div>
+              <div style="color:${sub}">Navbatda osilgan ish: 0 · Kuzatuv har 2 daqiqada</div>
+            </div>
+          </aside>
+
+          <!-- Floating Main Bento Island -->
+          <main class="flex-1 rounded-[24px] border p-5 sm:p-7 shadow-lg overflow-y-auto space-y-6" style="background:${surf};border-color:${brd}">
+            ${state.page === 'chats' ? renderSharedChats(subtle, bg, brd, txt, sub, acc) : `
+              <!-- Calm Hero Status Card -->
+              <div class="p-5 sm:p-6 rounded-2xl border flex flex-wrap items-center justify-between gap-4" style="background:${subtle};border-color:${brd}">
+                <div class="space-y-1">
+                  <div class="inline-flex items-center gap-2 text-xs font-bold text-teal-400">
+                    <span class="w-2 h-2 rounded-full bg-teal-400"></span> AVTOPILOT FAOL
+                  </div>
+                  <h1 class="font-heading text-xl sm:text-2xl font-bold">Bugun 48 ta mijozga siz aralashmasdan javob berildi</h1>
+                  <p class="text-xs sm:text-sm" style="color:${sub}">14 ta mijoz telefon raqamini qoldirdi. Faqat 2 ta suhbatda operator ko'rib chiqishi so'ralgan.</p>
+                </div>
+                <button onclick="setPage('chats')" class="px-5 py-2.5 rounded-2xl text-xs font-bold text-white shadow-md" style="background:${acc}">
+                  2 ta suhbatni ko'rish →
+                </button>
+              </div>
+
+              <!-- Recipe Toggle Cards (Bento) -->
+              <div>
+                <h2 class="font-heading text-base font-bold mb-3">Tayyor avto-retseptlar (1 bosishda yoqish / o'chirish)</h2>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  ${recipesList.map(r => {
+                    const on = state.recipes[r.key];
+                    return `
+                      <div class="p-5 rounded-2xl border flex flex-col justify-between gap-4 transition" style="background:${subtle};border-color:${on ? acc : brd}">
+                        <div class="flex items-start justify-between gap-3">
+                          <div class="font-heading font-bold text-sm sm:text-base">${r.title}</div>
+                          <button onclick="toggleRecipe('${r.key}')" class="w-11 h-6 rounded-full p-0.5 transition shrink-0 flex items-center" style="background:${on ? '#14B8A6' : '#64748B'}">
+                            <span class="w-5 h-5 rounded-full bg-white shadow transform transition ${on ? 'translate-x-5' : 'translate-x-0'}"></span>
+                          </button>
+                        </div>
+                        <p class="text-xs leading-relaxed" style="color:${sub}">${r.desc}</p>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `}
+          </main>
+        </div>
+      `;
+    }
+
+    function renderSharedChats(surf, subtle, brd, txt, sub, acc) {
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-heading text-xl font-bold">Yagona Muloqotlar Markazi (Instagram + Telegram)</h2>
+            <span class="text-xs px-3 py-1 rounded-full font-semibold" style="background:${subtle};color:${acc}">Ikki alohida Direct sahifasi birlashtirildi</span>
+          </div>
+          <div class="grid md:grid-cols-3 gap-4 rounded-2xl border overflow-hidden" style="background:${surf};border-color:${brd}">
+            <div class="border-r p-3 space-y-2" style="border-color:${brd}">
+              <div class="p-3 rounded-xl border" style="background:${subtle};border-color:${acc}">
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span>Jasur · Instagram</span>
+                  <span class="text-amber-500">Operator kerak</span>
+                </div>
+                <div class="text-xs mt-1 truncate" style="color:${sub}">Ko'p qavatli binoga 24 ta kamera kerak...</div>
+              </div>
+              <div class="p-3 rounded-xl" style="color:${sub}">
+                <div class="flex items-center justify-between text-xs font-semibold" style="color:${txt}">
+                  <span>Dilshod · Instagram</span>
+                  <span class="text-emerald-500">AI hal qildi</span>
+                </div>
+                <div class="text-xs mt-1 truncate">Raqamim +998 90 *** ** **</div>
+              </div>
+            </div>
+            <div class="md:col-span-2 p-4 flex flex-col justify-between space-y-4">
+              <div class="space-y-2.5 text-xs">
+                <div class="p-3 rounded-2xl max-w-[80%]" style="background:${subtle}">Assalomu alaykum, katta omborxonaga 24 ta kamera o'rnatish bo'yicha shartnoma bilan ishlay olasizlarmi?</div>
+                <div class="p-3 rounded-2xl text-white ml-auto max-w-[82%]" style="background:${acc}">Vaalaykum assalom! Katta obyektlar bo'yicha mutaxassisimiz hozir sizga bog'lanib hisoblab beradi. Suhbatni operatorga uladim.</div>
+              </div>
+              <div class="pt-3 border-t flex items-center justify-between gap-2 text-xs" style="border-color:${brd}">
+                <span style="color:${sub}">Operator yozsa, AI bu suhbatda avtomatik jim turadi.</span>
+                <span class="px-3 py-1.5 rounded-xl font-semibold text-white" style="background:${acc}">Javob yozish</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSharedFlows(surf, subtle, brd, txt, sub, acc) {
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-heading text-xl font-bold">Avto-oqimlar (Barcha qoidalar bitta joyda)</h2>
+              <p class="text-xs mt-0.5" style="color:${sub}">Oldingi 3 ta tarqoq sahifa (Instagram Avtomatika, Voronkalar, AI Qoidalar) bitta tushunarli ro'yxatga yig'ildi.</p>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 text-xs">
+            <div class="p-5 rounded-2xl border space-y-2" style="background:${surf};border-color:${brd}">
+              <div class="flex items-center justify-between">
+                <span class="font-heading text-sm font-bold">Reels izohi → Direct tugma</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-semibold">Faol</span>
+              </div>
+              <p style="color:${sub}">"narx", "kamera", "+" yozilganda 2 soniyada Direct'ga narx va Telegram/telefon tugmasini yuboradi.</p>
+            </div>
+            <div class="p-5 rounded-2xl border space-y-2" style="background:${surf};border-color:${brd}">
+              <div class="flex items-center justify-between">
+                <span class="font-heading text-sm font-bold">Obuna tekshiruvi bilan javob</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-semibold">Faol</span>
+              </div>
+              <p style="color:${sub}">Obuna bo'lmagan odam tugmani bossa eslatma beradi, obuna bo'lgach asosiy havolani ochadi.</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
